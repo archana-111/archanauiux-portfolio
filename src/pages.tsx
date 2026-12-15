@@ -264,7 +264,7 @@ export function AboutPage({
               className="jj-avatar-img"
             />
           </div>
-          <span className="jj-avatar-name-tag">Archana 👋</span>
+          <span className="jj-avatar-name-tag">Hii 👋</span>
         </div>
       </section>
 
