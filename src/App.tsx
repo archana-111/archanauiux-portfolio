@@ -763,13 +763,13 @@ export default function App() {
             >
               <Icon name="linkedin" />
             </a>
-            <button
+            <a
               className="icon-button"
-              aria-label="Email"
-              onClick={() => navigate("contact")}
+              href="mailto:archanashaju89@gmail.com"
+              aria-label="Email archanashaju89@gmail.com"
             >
               <Icon name="mail" />
-            </button>
+            </a>
             <button
               className="menu-button mobile-only"
               aria-label="Open menu"
