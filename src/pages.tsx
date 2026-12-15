@@ -225,7 +225,30 @@ export function AboutPage({
     );
 
     targets.forEach((el) => observer.observe(el));
-    return () => observer.disconnect();
+
+    let rafId = 0;
+    const updateScrollEffects = () => {
+      rafId = 0;
+      const timeline = root.querySelector<HTMLElement>(".jj-timeline");
+      if (timeline) {
+        const rect = timeline.getBoundingClientRect();
+        const viewMid = window.innerHeight * 0.55;
+        const progress = Math.min(1, Math.max(0, (viewMid - rect.top) / rect.height));
+        timeline.style.setProperty("--jj-progress", progress.toFixed(4));
+      }
+    };
+
+    const onScroll = () => {
+      if (!rafId) rafId = window.requestAnimationFrame(updateScrollEffects);
+    };
+
+    updateScrollEffects();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => {
+      observer.disconnect();
+      window.removeEventListener("scroll", onScroll);
+      if (rafId) window.cancelAnimationFrame(rafId);
+    };
   }, []);
 
   return (
@@ -278,6 +301,7 @@ export function AboutPage({
 
         <div className="jj-timeline">
           <div className="jj-timeline-line" aria-hidden="true" />
+          <div className="jj-timeline-progress" aria-hidden="true" />
 
           {journeyMilestones.map((m, i) => {
             const isRight = i % 2 === 0;
