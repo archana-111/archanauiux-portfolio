@@ -329,7 +329,7 @@ function LiveCursors() {
   );
 }
 
-function Icon({ name }: { name: "sun" | "moon" | "bell" | "search" | "arrow" }) {
+function Icon({ name }: { name: "sun" | "moon" | "bell" | "linkedin" | "mail" | "search" | "arrow" }) {
   if (name === "sun")
     return (
       <svg viewBox="0 0 24 24">
@@ -341,6 +341,21 @@ function Icon({ name }: { name: "sun" | "moon" | "bell" | "search" | "arrow" }) 
     return (
       <svg viewBox="0 0 24 24">
         <path d="M20.7 14.2A8.8 8.8 0 0 1 9.8 3.3 9 9 0 1 0 20.7 14.2Z" />
+      </svg>
+    );
+  if (name === "linkedin")
+    return (
+      <svg viewBox="0 0 24 24">
+        <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-7a6 6 0 0 1 6-6Z" />
+        <rect x="2" y="9" width="4" height="12" />
+        <circle cx="4" cy="4" r="2" />
+      </svg>
+    );
+  if (name === "mail")
+    return (
+      <svg viewBox="0 0 24 24">
+        <rect x="2" y="4" width="20" height="16" rx="2" />
+        <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" />
       </svg>
     );
   if (name === "bell")
@@ -739,12 +754,21 @@ export default function App() {
             </button>
           </div>
           <div className="header-actions">
-            <button
-              className="icon-button sound-button"
-              aria-label="Sound settings"
-              onClick={() => setSoundEnabled(!soundEnabled)}
+            <a
+              className="icon-button"
+              href="https://www.linkedin.com"
+              target="_blank"
+              rel="noreferrer"
+              aria-label="LinkedIn"
             >
-              <Icon name="bell" />
+              <Icon name="linkedin" />
+            </a>
+            <button
+              className="icon-button"
+              aria-label="Email"
+              onClick={() => navigate("contact")}
+            >
+              <Icon name="mail" />
             </button>
             <button
               className="icon-button mobile-only"
@@ -753,22 +777,6 @@ export default function App() {
             >
               <Icon name="search" />
             </button>
-            <div className="theme-toggle" aria-label="Theme selection">
-              <button
-                className={theme === "light" ? "selected" : ""}
-                aria-label="Light theme"
-                onClick={() => setTheme("light")}
-              >
-                <Icon name="sun" />
-              </button>
-              <button
-                className={theme === "dark" ? "selected" : ""}
-                aria-label="Dark theme"
-                onClick={() => setTheme("dark")}
-              >
-                <Icon name="moon" />
-              </button>
-            </div>
             <button
               className="menu-button mobile-only"
               aria-label="Open menu"
