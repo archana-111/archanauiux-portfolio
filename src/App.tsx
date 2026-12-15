@@ -221,7 +221,7 @@ type CursorItem = {
 const PEER_CURSORS: CursorItem[] = [
   {
     id: "spare-otter",
-    name: "spare otter",
+    name: "3+ Years UI/UX",
     baseX: 23,
     baseY: 4.8,
     color: "#e2d88d",
@@ -231,7 +231,7 @@ const PEER_CURSORS: CursorItem[] = [
   },
   {
     id: "ruth",
-    name: "ruth",
+    name: "SaaS & Mobile",
     baseX: 27.8,
     baseY: 5.6,
     color: "#7a96b8",
@@ -241,7 +241,7 @@ const PEER_CURSORS: CursorItem[] = [
   },
   {
     id: "bright-otter",
-    name: "bright otter",
+    name: "Design Systems",
     baseX: 47.8,
     baseY: 37.5,
     color: "#ea9696",
@@ -251,7 +251,7 @@ const PEER_CURSORS: CursorItem[] = [
   },
   {
     id: "quiet-heron",
-    name: "quiet heron",
+    name: "AI & Vibe Coding",
     baseX: 68.5,
     baseY: 15.2,
     color: "#e5c464",
