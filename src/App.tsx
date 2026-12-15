@@ -771,13 +771,6 @@ export default function App() {
               <Icon name="mail" />
             </button>
             <button
-              className="icon-button mobile-only"
-              aria-label="Search"
-              onClick={() => setModal("search")}
-            >
-              <Icon name="search" />
-            </button>
-            <button
               className="menu-button mobile-only"
               aria-label="Open menu"
               onClick={() => setModal("menu")}
