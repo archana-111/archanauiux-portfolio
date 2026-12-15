@@ -406,6 +406,7 @@ export function AboutPage({
           </button>
         </div>
       </section>
+      <img src="/favicon.svg" alt="" aria-hidden="true" className="jj-contact-brand-mark" />
     </main>
   );
 }
