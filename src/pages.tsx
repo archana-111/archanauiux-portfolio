@@ -200,8 +200,36 @@ export function AboutPage({
 }: {
   onNavigate?: (route: string) => void;
 } = {}) {
+  const pageRef = useRef<HTMLElement | null>(null);
+
+  useEffect(() => {
+    const root = pageRef.current;
+    if (!root) return;
+
+    const targets = root.querySelectorAll<HTMLElement>(".jj-reveal");
+    if (!("IntersectionObserver" in window)) {
+      targets.forEach((el) => el.classList.add("is-visible"));
+      return;
+    }
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("is-visible");
+            observer.unobserve(entry.target);
+          }
+        });
+      },
+      { threshold: 0.14, rootMargin: "0px 0px -40px 0px" }
+    );
+
+    targets.forEach((el) => observer.observe(el));
+    return () => observer.disconnect();
+  }, []);
+
   return (
-    <main className="page-scroll about-page jj-about-page">
+    <main ref={pageRef} className="page-scroll about-page jj-about-page">
       {/* ====================================================================
           01. HERO: CENTERED INTRO + CIRCULAR PORTRAIT WITH FLOATING PILLS
           ==================================================================== */}
@@ -256,7 +284,7 @@ export function AboutPage({
             return (
               <article
                 key={i}
-                className={`jj-timeline-item ${isRight ? "is-right" : "is-left"}`}
+                className={`jj-timeline-item jj-reveal ${isRight ? "is-right" : "is-left"}`}
               >
                 <span className="jj-timeline-dot" aria-hidden="true" />
                 <div className="jj-timeline-card">
@@ -295,7 +323,7 @@ export function AboutPage({
           {designProcessStages.slice(0, 3).map((stage, idx) => {
             const toneClass = idx === 0 ? "is-green" : idx === 1 ? "is-blue" : "is-amber";
             return (
-              <article className="jj-process-card" key={stage.num}>
+              <article className="jj-process-card jj-reveal" key={stage.num}>
                 <div className={`jj-process-icon ${toneClass}`}>{stage.num}</div>
                 <h3 className="jj-process-card-title">{stage.title}</h3>
                 <p className="jj-process-card-desc">{stage.description}</p>
@@ -308,7 +336,7 @@ export function AboutPage({
       {/* ====================================================================
           04. LET'S COLLABORATE! (OVERSIZED DARK CTA)
           ==================================================================== */}
-      <section className="jj-collab page-container" aria-labelledby="jj-collab-title">
+      <section className="jj-collab jj-reveal page-container" aria-labelledby="jj-collab-title">
         <h2 id="jj-collab-title" className="jj-collab-title">
           <span className="jj-collab-top">Let&apos;s</span>
           <span className="jj-collab-bottom">Collaborate!</span>
