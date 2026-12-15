@@ -4734,8 +4734,8 @@
 
 .jj-avatar-stage {
   position: relative;
-  width: min(520px, 94vw);
-  height: 320px;
+  width: min(560px, 95vw);
+  height: 360px;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -4743,21 +4743,21 @@
 
 .jj-avatar-glow {
   position: absolute;
-  width: 300px;
-  height: 300px;
+  width: 340px;
+  height: 340px;
   border-radius: 50%;
-  background: radial-gradient(circle, rgba(56, 189, 248, 0.26) 0%, rgba(6, 6, 6, 0) 70%);
+  background: radial-gradient(circle, rgba(56, 189, 248, 0.28) 0%, rgba(6, 6, 6, 0) 70%);
   pointer-events: none;
 }
 
 .jj-avatar-ring {
   position: relative;
-  width: 180px;
-  height: 180px;
+  width: 216px;
+  height: 216px;
   border-radius: 50%;
-  padding: 5px;
-  background: linear-gradient(135deg, #38bdf8, #818cf8);
-  box-shadow: 0 0 44px rgba(56, 189, 248, 0.32);
+  padding: 6px;
+  background: #29a8ff;
+  box-shadow: 0 0 48px rgba(41, 168, 255, 0.34);
   z-index: 2;
 }
 
@@ -4767,17 +4767,18 @@
   border-radius: 50%;
   object-fit: cover;
   display: block;
+  border: 4px solid #ffffff;
 }
 
 .jj-avatar-name-tag {
   position: absolute;
-  bottom: 52px;
+  bottom: 58px;
   z-index: 3;
-  padding: 0.26rem 0.8rem;
+  padding: 0.3rem 0.9rem;
   border-radius: 999px;
-  background: #38bdf8;
-  color: #060606;
-  font-size: 0.76rem;
+  background: #29a8ff;
+  color: #ffffff;
+  font-size: 0.82rem;
   font-weight: 600;
   box-shadow: 0 6px 16px rgba(0, 0, 0, 0.45);
 }
@@ -4803,41 +4804,81 @@
 .jj-float-pill {
   position: absolute;
   z-index: 3;
-  padding: 0.38rem 0.9rem;
+  padding: 0.42rem 0.95rem;
   border-radius: 999px;
-  font-size: 0.78rem;
+  font-size: 0.8rem;
   font-weight: 600;
   color: #0a0a0a;
   box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
   white-space: nowrap;
 }
 
+.jj-float-pill::after {
+  content: "";
+  position: absolute;
+  width: 0;
+  height: 0;
+  border-style: solid;
+}
+
 .jj-pill-yellow {
-  top: 30px;
-  left: 24px;
+  top: 28px;
+  left: 20px;
   background: #facc15;
   animation: jjFloatA 5.2s ease-in-out infinite;
 }
 
+.jj-pill-yellow::after {
+  right: -6px;
+  bottom: -8px;
+  border-width: 10px 6px 0 6px;
+  border-color: #facc15 transparent transparent transparent;
+  transform: rotate(-35deg);
+}
+
 .jj-pill-purple {
-  top: 48px;
-  right: 18px;
+  top: 46px;
+  right: 16px;
   background: #c084fc;
   animation: jjFloatB 6s ease-in-out infinite;
 }
 
+.jj-pill-purple::after {
+  left: -6px;
+  bottom: -8px;
+  border-width: 10px 6px 0 6px;
+  border-color: #c084fc transparent transparent transparent;
+  transform: rotate(35deg);
+}
+
 .jj-pill-pink {
-  bottom: 28px;
-  left: 34px;
+  bottom: 26px;
+  left: 30px;
   background: #f472b6;
   animation: jjFloatB 5.6s ease-in-out infinite;
 }
 
+.jj-pill-pink::after {
+  right: -6px;
+  top: -8px;
+  border-width: 0 6px 10px 6px;
+  border-color: transparent transparent #f472b6 transparent;
+  transform: rotate(35deg);
+}
+
 .jj-pill-blue {
-  bottom: 22px;
-  right: 28px;
+  bottom: 20px;
+  right: 26px;
   background: #60a5fa;
   animation: jjFloatA 6.4s ease-in-out infinite;
+}
+
+.jj-pill-blue::after {
+  left: -6px;
+  top: -8px;
+  border-width: 0 6px 10px 6px;
+  border-color: transparent transparent #60a5fa transparent;
+  transform: rotate(-35deg);
 }
 
 /* 02. My Journey To Design (Alternating Center-Line Timeline) */
