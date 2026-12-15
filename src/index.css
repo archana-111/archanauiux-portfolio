@@ -1,0 +1,5244 @@
+@import "tailwindcss";
+
+@font-face {
+  font-family: "Oracle";
+  src: url("/fonts/oracle.woff2") format("woff2");
+  font-weight: 200 1000;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "PP Neue Montreal Mono";
+  src: url("/fonts/pp-neue-montreal-mono.woff2") format("woff2");
+  font-weight: 300 450;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  --surface: #0e0e0e;
+  --ink: #f4f4f4;
+  --muted: rgba(244, 244, 244, 0.55);
+  --line: rgba(255, 255, 255, 0.1);
+  --fill: rgba(255, 255, 255, 0.08);
+  --chrome: rgba(20, 20, 20, 0.75);
+  --card: #181818;
+  --shadow: 0 16px 40px rgba(0, 0, 0, 0.6);
+}
+
+:root[data-theme="light"] {
+  --surface: #fdfcfb;
+  --ink: #1e1e1e;
+  --muted: rgba(30, 30, 30, 0.62);
+  --line: rgba(30, 30, 30, 0.1);
+  --fill: rgba(30, 30, 30, 0.075);
+  --chrome: rgba(253, 252, 251, 0.88);
+  --card: #d5d3ce;
+  --shadow: 0 8px 26px rgba(22, 22, 22, 0.16);
+}
+
+:root[data-theme="dark"] {
+  --surface: #0e0e0e;
+  --ink: #f4f4f4;
+  --muted: rgba(244, 244, 244, 0.55);
+  --line: rgba(255, 255, 255, 0.1);
+  --fill: rgba(255, 255, 255, 0.08);
+  --chrome: rgba(20, 20, 20, 0.75);
+  --card: #181818;
+  --shadow: 0 16px 40px rgba(0, 0, 0, 0.6);
+}
+
+@layer base {
+  * {
+    box-sizing: border-box;
+  }
+  html,
+  body,
+  #root {
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+  }
+  body {
+    background: var(--surface);
+    color: var(--ink);
+    font-family: "Oracle", Arial, sans-serif;
+    transition:
+      background-color 0.5s ease,
+      color 0.5s ease;
+  }
+  button,
+  a {
+    color: inherit;
+  }
+  button {
+    cursor: pointer;
+  }
+}
+
+.site-shell {
+  min-height: 100%;
+  position: relative;
+  background-color: var(--surface);
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.032) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.032) 1px, transparent 1px);
+  background-size: 130px 130px;
+}
+
+:root[data-theme="light"] .site-shell {
+  background-image:
+    linear-gradient(rgba(0, 0, 0, 0.035) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0, 0, 0, 0.035) 1px, transparent 1px);
+}
+
+.custom-cursor {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.25s ease;
+  will-change: transform;
+}
+.custom-cursor.is-visible {
+  opacity: 1;
+}
+.cursor-ring,
+.cursor-dot {
+  position: fixed;
+  top: 0;
+  left: 0;
+  border-radius: 50%;
+  will-change: transform;
+}
+.cursor-ring {
+  width: 38px;
+  height: 38px;
+  display: grid;
+  place-items: center;
+  border: 1px solid var(--ink);
+  background: color-mix(in srgb, var(--surface) 72%, transparent);
+  backdrop-filter: blur(4px);
+  transition:
+    width 0.32s cubic-bezier(0.2, 0.8, 0.2, 1),
+    height 0.32s cubic-bezier(0.2, 0.8, 0.2, 1),
+    background 0.25s ease;
+}
+.cursor-dot {
+  width: 4px;
+  height: 4px;
+  background: var(--ink);
+  transition:
+    opacity 0.2s ease,
+    transform 0.2s ease;
+}
+.cursor-ring i {
+  position: absolute;
+  opacity: 0;
+  font:
+    400 7px/1 "PP Neue Montreal Mono",
+    monospace;
+  letter-spacing: 0.08em;
+  font-style: normal;
+  transition: opacity 0.18s ease;
+}
+.custom-cursor.is-stage .cursor-ring {
+  width: 62px;
+  height: 62px;
+  color: var(--surface);
+  border-color: var(--ink);
+  background: var(--ink);
+}
+.custom-cursor.is-stage .cursor-dot,
+.custom-cursor.is-link .cursor-dot {
+  opacity: 0;
+}
+.custom-cursor.is-stage .cursor-drag,
+.custom-cursor.is-link .cursor-view {
+  opacity: 1;
+}
+.custom-cursor.is-link .cursor-ring {
+  width: 52px;
+  height: 52px;
+  color: var(--surface);
+  border-color: var(--ink);
+  background: var(--ink);
+}
+.custom-cursor.is-down .cursor-drag::after {
+  content: "GING";
+}
+
+.header {
+  position: fixed;
+  inset: 0 0 auto;
+  z-index: 20;
+  pointer-events: none;
+}
+.header-bar {
+  height: 64px;
+  padding: 12px 20px;
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+}
+.header a,
+.header button,
+.theme-toggle {
+  pointer-events: auto;
+}
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  width: fit-content;
+  text-decoration: none;
+}
+.brand-pill {
+  display: grid;
+  place-items: center;
+  height: 32px;
+  background: rgba(20, 20, 20, 0.65);
+  border: 1.2px solid rgba(255, 255, 255, 0.38);
+  color: #ffffff;
+  font-size: 14px;
+  font-weight: 500;
+  text-transform: lowercase;
+  backdrop-filter: blur(8px);
+  transition:
+    border-color 0.2s,
+    background 0.2s;
+}
+.brand-c {
+  width: 32px;
+  border-radius: 50%;
+}
+.brand-o {
+  width: 46px;
+  border-radius: 16px;
+}
+.brand:hover .brand-pill {
+  border-color: rgba(255, 255, 255, 0.7);
+  background: rgba(35, 35, 35, 0.8);
+}
+.brand-crumb {
+  margin-left: 8px;
+  font-size: 12px;
+  font-weight: 400;
+  color: var(--muted);
+  text-transform: capitalize;
+}
+.desktop-nav {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.desktop-nav nav,
+.command-button,
+.theme-toggle,
+.sound-button {
+  height: 38px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 10px;
+  background: rgba(22, 22, 22, 0.72);
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.35);
+  backdrop-filter: blur(16px);
+}
+.desktop-nav nav {
+  display: flex;
+  align-items: center;
+  padding: 0 6px;
+}
+.desktop-nav nav a {
+  padding: 6px 12px;
+  border-radius: 6px;
+  font-size: 12.5px;
+  font-weight: 450;
+  color: rgba(255, 255, 255, 0.85);
+  text-decoration: none;
+  transition:
+    background 0.2s,
+    opacity 0.2s,
+    color 0.2s;
+}
+.desktop-nav nav:has(a:hover) a:not(:hover) {
+  opacity: 0.45;
+}
+.desktop-nav nav a:hover {
+  background: rgba(255, 255, 255, 0.1);
+  color: #ffffff;
+}
+.command-button {
+  padding: 0 13px;
+  font-size: 12px;
+  font-family: inherit;
+  font-weight: 500;
+  color: rgba(255, 255, 255, 0.85);
+  cursor: pointer;
+  transition:
+    background 0.2s,
+    border-color 0.2s;
+}
+.command-button:hover {
+  background: rgba(255, 255, 255, 0.12);
+  border-color: rgba(255, 255, 255, 0.25);
+}
+.header-actions {
+  justify-self: end;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.icon-button {
+  border: 0;
+  background: transparent;
+  display: grid;
+  place-items: center;
+  position: relative;
+  cursor: pointer;
+}
+.sound-button {
+  width: 38px;
+  color: rgba(255, 255, 255, 0.85);
+  transition: background 0.2s;
+}
+.sound-button:hover {
+  background: rgba(255, 255, 255, 0.12);
+}
+.icon-button svg,
+.theme-toggle svg {
+  width: 16px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.bell i {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: #b03a1e;
+}
+.theme-toggle {
+  padding: 3px;
+  display: flex;
+}
+.theme-toggle button {
+  width: 30px;
+  height: 30px;
+  display: grid;
+  place-items: center;
+  border: 0;
+  border-radius: 7px;
+  background: transparent;
+  color: rgba(255, 255, 255, 0.5);
+  transition:
+    opacity 0.2s,
+    background 0.2s,
+    color 0.2s;
+}
+.theme-toggle button.selected {
+  color: #ffffff;
+  background: rgba(255, 255, 255, 0.12);
+}
+.mobile-only {
+  display: none;
+}
+
+/* Live multiplayer cursors */
+.live-cursors-layer {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 15;
+}
+.peer-cursor {
+  position: absolute;
+  display: flex;
+  align-items: flex-start;
+  pointer-events: none;
+  will-change: transform, left, top;
+}
+.peer-arrow {
+  filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.45));
+  flex-shrink: 0;
+}
+.peer-pill {
+  margin-left: 2px;
+  margin-top: 10px;
+  padding: 2.5px 7px;
+  border-radius: 4px;
+  font:
+    500 9px/1 "PP Neue Montreal Mono",
+    monospace;
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+  box-shadow: 0 2px 7px rgba(0, 0, 0, 0.35);
+  user-select: none;
+}
+
+.wheel-stage {
+  position: relative;
+  width: 100%;
+  height: 100svh;
+  overflow: hidden;
+  touch-action: none;
+  user-select: none;
+  cursor: grab;
+  isolation: isolate;
+}
+.wheel-stage:active {
+  cursor: grabbing;
+}
+.proof-wheel,
+.die-wheel {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  transform-style: flat;
+}
+.proof-wheel {
+  perspective: 1200px;
+  perspective-origin: calc(50% - 150px) 50%;
+}
+.die-wheel {
+  perspective: 1200px;
+  perspective-origin: calc(50% + 150px) 50%;
+}
+
+.proof-card,
+.die-card {
+  --hover-x: 0px;
+  --hover-y: 0px;
+  --image-x: 0px;
+  --image-y: 0px;
+  --tilt-x: 0deg;
+  --tilt-y: 0deg;
+  --pointer-x: 50%;
+  --pointer-y: 50%;
+  position: absolute;
+  top: 50%;
+  transform-origin: center center;
+  will-change: transform, opacity;
+  pointer-events: none !important;
+  transition:
+    opacity 0.12s linear,
+    filter 0.16s linear;
+}
+
+/* Left Curved Proof Card on cylinder */
+.proof-card {
+  left: var(--x);
+  top: var(--y);
+  width: clamp(280px, 28vw, 440px);
+  aspect-ratio: 16 / 10;
+  transform-origin: center center;
+  transform: translate(-50%, -50%) translate3d(var(--hover-x), var(--hover-y), 0)
+    rotateZ(var(--rot-z)) rotateX(var(--tilt-x)) rotateY(var(--tilt-y)) scale(var(--scale));
+  opacity: var(--opacity);
+  filter: brightness(calc(0.6 + var(--focus) * 0.4));
+  border-radius: 8px;
+  clip-path: url(#curved-screen);
+  -webkit-clip-path: url(#curved-screen);
+  box-shadow: 0 25px 65px rgba(0, 0, 0, 0.75);
+  overflow: hidden;
+  will-change: transform, left, top, opacity;
+}
+.proof-card.is-active {
+  pointer-events: auto !important;
+  z-index: 50 !important;
+}
+.proof-card:not(.is-active) {
+  pointer-events: none !important;
+  z-index: 10 !important;
+}
+.proof-card.is-active:hover,
+.proof-card.is-hovered {
+  z-index: 60 !important;
+}
+.proof-card img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  pointer-events: none;
+  transform: translate3d(var(--image-x), var(--image-y), 0) scale(1.02);
+  transition:
+    transform 0.55s cubic-bezier(0.2, 0.75, 0.2, 1),
+    filter 0.45s ease;
+}
+.proof-card.is-hovered img {
+  transform: translate3d(var(--image-x), var(--image-y), 0) scale(1.06);
+  filter: saturate(1.08) contrast(1.03);
+}
+.proof-card::before {
+  content: "";
+  position: absolute;
+  z-index: 2;
+  inset: 0;
+  opacity: 0.15;
+  pointer-events: none;
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.3) 0%,
+    transparent 40%,
+    rgba(0, 0, 0, 0.4) 100%
+  );
+  transition: opacity 0.35s ease;
+}
+.proof-card.is-hovered::before {
+  opacity: 0.28;
+}
+
+/* Right Beveled Die Card on cylinder */
+.die-card {
+  left: var(--x);
+  top: var(--y);
+  width: clamp(120px, 10.5vw, 175px);
+  aspect-ratio: 1;
+  transform-origin: center center;
+  transform: translate(-50%, -50%) translate3d(var(--hover-x), var(--hover-y), 0)
+    rotateZ(var(--rot-z)) rotateX(var(--tilt-x)) rotateY(var(--tilt-y)) scale(var(--scale));
+  opacity: var(--opacity);
+  filter: brightness(calc(0.65 + var(--focus) * 0.35));
+  will-change: transform, left, top, opacity;
+}
+.die-card.is-active {
+  pointer-events: auto !important;
+  z-index: 50 !important;
+}
+.die-card:not(.is-active) {
+  pointer-events: none !important;
+  z-index: 10 !important;
+}
+.die-card.is-active:hover,
+.die-card.is-hovered {
+  z-index: 60 !important;
+}
+.die-face {
+  width: 100%;
+  height: 100%;
+  position: relative;
+  display: grid;
+  place-items: center;
+  border: 1.2px solid rgba(255, 255, 255, 0.22);
+  border-radius: 8px;
+  background: linear-gradient(145deg, #242424 0%, #111111 100%);
+  box-shadow:
+    0 22px 50px rgba(0, 0, 0, 0.7),
+    inset 1px 1px 1.5px rgba(255, 255, 255, 0.32),
+    inset -1px -1px 2px rgba(0, 0, 0, 0.85);
+  transition:
+    box-shadow 0.4s ease,
+    border-color 0.4s ease;
+  overflow: hidden;
+}
+.die-card.is-hovered .die-face {
+  border-color: rgba(255, 255, 255, 0.36);
+  box-shadow:
+    0 28px 60px rgba(0, 0, 0, 0.8),
+    inset 1px 1px 2px rgba(255, 255, 255, 0.45),
+    inset -1px -1px 2px rgba(0, 0, 0, 0.85);
+}
+
+/* Die Emblems */
+.clay-rainbow-wrap {
+  width: 78%;
+  height: 78%;
+  display: grid;
+  place-items: center;
+}
+.clay-rainbow-svg {
+  width: 100%;
+  height: 100%;
+  filter: drop-shadow(0 6px 14px rgba(0, 0, 0, 0.55));
+}
+.emblem-1820-box {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+}
+.emblem-1820-text {
+  font-size: clamp(28px, 3.2vw, 42px);
+  font-weight: 800;
+  letter-spacing: -0.04em;
+  background: linear-gradient(180deg, #ffffff 0%, #d4d4d8 50%, #9ca3af 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  filter: drop-shadow(0 2px 6px rgba(0, 0, 0, 0.6));
+  font-family: "Oracle", sans-serif;
+}
+.emblem-1820-sub {
+  font:
+    600 7px/1 "PP Neue Montreal Mono",
+    monospace;
+  letter-spacing: 0.22em;
+  color: rgba(255, 255, 255, 0.6);
+}
+.emblem-helion-box {
+  width: 68%;
+  height: 68%;
+  display: grid;
+  place-items: center;
+}
+.helion-pulse-svg {
+  width: 100%;
+  height: 100%;
+  filter: drop-shadow(0 0 10px rgba(96, 165, 250, 0.5));
+}
+.emblem-firelight-box {
+  width: 68%;
+  height: 68%;
+  display: grid;
+  place-items: center;
+}
+.firelight-svg {
+  width: 100%;
+  height: 100%;
+  filter: drop-shadow(0 0 10px rgba(244, 63, 94, 0.5));
+}
+.emblem-ftg-box {
+  width: 72%;
+  height: 72%;
+  display: grid;
+  place-items: center;
+}
+.emblem-ftg-img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  border-radius: 10px;
+  filter: drop-shadow(0 4px 12px rgba(0, 0, 0, 0.65)) brightness(1.05);
+}
+.emblem-flexshft-box {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.emblem-flexshft-img {
+  width: 36%;
+  height: 36%;
+  object-fit: contain;
+  filter: drop-shadow(0 4px 10px rgba(0, 0, 0, 0.7)) brightness(1.1);
+}
+.emblem-hotcoin-box {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.emblem-hotcoin-svg {
+  width: 36%;
+  height: 36%;
+  filter: drop-shadow(0 4px 10px rgba(0, 0, 0, 0.7)) brightness(1.1);
+}
+.emblem-tinybits-box {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.emblem-tinybits-svg {
+  width: 36%;
+  height: 36%;
+  filter: drop-shadow(0 4px 10px rgba(0, 0, 0, 0.7)) brightness(1.1);
+}
+.emblem-heeds-box,
+.emblem-ucollabit-box {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.emblem-heeds-img,
+.emblem-ucollabit-img {
+  width: 38%;
+  height: 38%;
+  object-fit: contain;
+  filter: drop-shadow(0 4px 10px rgba(0, 0, 0, 0.7)) brightness(1.1);
+}
+.emblem-heeds-img {
+  mix-blend-mode: screen;
+}
+.die-emblem-default {
+  display: grid;
+  place-items: center;
+}
+.die-monogram {
+  font-size: clamp(30px, 3.6vw, 54px);
+  font-weight: 600;
+  letter-spacing: -0.06em;
+  color: rgba(255, 255, 255, 0.45);
+  text-shadow:
+    1px 1px 2px rgba(255, 255, 255, 0.15),
+    -1px -1px 2px rgba(0, 0, 0, 0.8);
+}
+
+/* Center Project Typography */
+.project-center {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  z-index: 30;
+  transform: translate(-50%, -50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  pointer-events: auto;
+  user-select: none;
+  animation: center-in 0.4s cubic-bezier(0.2, 0.75, 0.2, 1);
+}
+.project-number {
+  font:
+    400 11px/1 "PP Neue Montreal Mono",
+    monospace;
+  letter-spacing: 0.12em;
+  color: var(--muted);
+  margin: 0 0 16px;
+  text-transform: uppercase;
+}
+.project-title {
+  font-size: clamp(38px, 4.4vw, 56px);
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: -0.035em;
+  color: var(--ink);
+  margin: 0 0 16px;
+}
+.project-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 5px 12px;
+  border-radius: 6px;
+  background: var(--fill);
+  border: 1px solid var(--line);
+  font:
+    400 9.5px/1 "PP Neue Montreal Mono",
+    monospace;
+  color: color-mix(in srgb, var(--ink) 78%, transparent);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  margin-bottom: 20px;
+}
+.project-view-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 7px 18px;
+  border-radius: 7px;
+  background: var(--fill);
+  border: 1px solid var(--line);
+  color: var(--ink);
+  font-size: 11.5px;
+  font-weight: 400;
+  text-decoration: none;
+  transition: all 0.2s ease;
+  cursor: pointer;
+}
+.project-view-btn:hover {
+  background: color-mix(in srgb, var(--ink) 12%, transparent);
+  border-color: color-mix(in srgb, var(--ink) 28%, transparent);
+  transform: translateY(-1px);
+}
+.view-button {
+  width: fit-content;
+  margin: 24px auto 0;
+  padding: 10px 14px 10px 16px;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  border-radius: 8px;
+  background: var(--fill);
+  font-size: 11px;
+  text-decoration: none;
+  pointer-events: auto;
+  transition:
+    background 0.25s,
+    transform 0.25s;
+}
+.view-button:hover {
+  background: var(--ink);
+  color: var(--surface);
+  transform: translateY(-2px);
+}
+.view-button svg {
+  width: 14px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.5;
+}
+.turn-hint {
+  position: absolute;
+  left: 50%;
+  bottom: 17px;
+  transform: translateX(-50%);
+  color: var(--muted);
+  font:
+    400 8px "PP Neue Montreal Mono",
+    monospace;
+  letter-spacing: 0.06em;
+}
+
+.page-scroll {
+  height: 100svh;
+  overflow-x: hidden;
+  overflow-y: auto;
+  overscroll-behavior: none;
+  scrollbar-width: thin;
+  scrollbar-color: var(--muted) transparent;
+}
+.page-container {
+  width: min(1160px, calc(100% - 48px));
+  margin-inline: auto;
+}
+.section-label {
+  color: var(--muted);
+  font:
+    400 9px/1.2 "PP Neue Montreal Mono",
+    monospace;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+/* =========================================================================
+   ABOUT PAGE — EDITORIAL CLONE DESIGN (Images 1, 2, 3)
+   ========================================================================= */
+
+.about-page {
+  min-height: 100svh;
+  padding-top: 86px;
+  padding-bottom: 120px;
+  background: var(--surface);
+  color: var(--ink);
+  overflow-x: hidden;
+}
+
+.btn-editorial {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  font: 500 11px/1 "PP Neue Montreal Mono", monospace;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  padding: 13px 22px;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: all 0.22s cubic-bezier(0.2, 0.8, 0.2, 1);
+  text-decoration: none;
+}
+
+.btn-editorial.btn-primary {
+  background: var(--ink);
+  color: var(--surface);
+  border: 1px solid var(--ink);
+}
+
+.btn-editorial.btn-primary:hover {
+  opacity: 0.88;
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.15);
+}
+
+.btn-editorial.btn-secondary {
+  background: transparent;
+  color: var(--ink);
+  border: 1px solid var(--line);
+}
+
+.btn-editorial.btn-secondary:hover {
+  border-color: var(--ink);
+  transform: translateY(-2px);
+  background: var(--fill);
+}
+
+/* -------------------------------------------------------------------------
+   CHAPTER 01: THE PERSON BEHIND THE WORK (Image 1 Clone)
+   ------------------------------------------------------------------------- */
+
+.clone-hero-section {
+  padding-top: 24px;
+}
+
+.clone-hero-header {
+  display: grid;
+  grid-template-columns: 1.25fr 1fr;
+  gap: 48px;
+  align-items: end;
+}
+
+.clone-kicker {
+  font: 400 11px/1 "PP Neue Montreal Mono", monospace;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-bottom: 22px;
+  display: block;
+}
+
+.clone-hero-title {
+  font-family: "Oracle", sans-serif;
+  font-size: clamp(2.8rem, 6.2vw, 5.2rem);
+  font-weight: 500;
+  line-height: 0.98;
+  letter-spacing: -0.04em;
+  color: var(--ink);
+  margin: 0;
+}
+
+.clone-hero-statement {
+  font-size: clamp(1rem, 1.3vw, 1.18rem);
+  line-height: 1.62;
+  color: var(--muted);
+  margin: 0;
+  max-width: 500px;
+  align-self: flex-end;
+}
+
+.clone-divider-line {
+  width: 100%;
+  height: 1px;
+  background: var(--line);
+  margin: 40px 0 54px;
+}
+
+.clone-hero-split {
+  display: grid;
+  grid-template-columns: 460px 1fr;
+  gap: 64px;
+  align-items: start;
+}
+
+.clone-portrait-frame {
+  aspect-ratio: 4 / 5;
+  border-radius: 4px;
+  overflow: hidden;
+  background: #131211;
+  position: relative;
+  border: 1px solid var(--line);
+  box-shadow: 0 20px 48px rgba(0, 0, 0, 0.12);
+}
+
+.clone-portrait-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 20%;
+  display: block;
+  filter: grayscale(100%) contrast(105%);
+  transition: transform 0.4s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.clone-portrait-frame:hover .clone-portrait-img {
+  transform: scale(1.02);
+}
+
+.clone-portrait-captions {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 14px;
+  font: 400 10px "PP Neue Montreal Mono", monospace;
+  letter-spacing: 0.06em;
+  color: var(--muted);
+}
+
+.portrait-caption-tag {
+  text-transform: uppercase;
+}
+
+.clone-lead-headline {
+  font-family: "Oracle", sans-serif;
+  font-size: clamp(1.6rem, 2.7vw, 2.4rem);
+  font-weight: 500;
+  line-height: 1.25;
+  letter-spacing: -0.025em;
+  color: var(--ink);
+  margin: 0 0 28px;
+}
+
+.clone-narrative-paragraphs {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  font-size: clamp(0.96rem, 1.15vw, 1.08rem);
+  line-height: 1.72;
+  color: var(--muted);
+}
+
+.clone-hero-cta-row {
+  display: flex;
+  gap: 14px;
+  align-items: center;
+  margin-top: 36px;
+  flex-wrap: wrap;
+}
+
+/* -------------------------------------------------------------------------
+   CHAPTER 02: DESIGN PROCESS (Image 3 Clone)
+   ------------------------------------------------------------------------- */
+
+.clone-process-section {
+  margin-top: clamp(90px, 11vw, 150px);
+}
+
+.clone-top-indicator-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font: 400 11px "PP Neue Montreal Mono", monospace;
+  letter-spacing: 0.08em;
+  color: var(--muted);
+  text-transform: uppercase;
+  padding-bottom: 14px;
+}
+
+.clone-process-layout {
+  display: grid;
+  grid-template-columns: 340px 1fr;
+  gap: 64px;
+  align-items: start;
+}
+
+.clone-process-left {
+  position: sticky;
+  top: 84px;
+  align-self: start;
+  height: fit-content;
+  z-index: 2;
+}
+
+.clone-process-title {
+  font-family: "Oracle", sans-serif;
+  font-size: clamp(3rem, 5.5vw, 4.8rem);
+  font-weight: 400;
+  line-height: 0.98;
+  letter-spacing: -0.035em;
+  color: var(--ink);
+  margin: 0 0 20px;
+}
+
+.clone-process-blurb {
+  font-size: 0.98rem;
+  line-height: 1.6;
+  color: var(--muted);
+  margin: 0 0 24px;
+}
+
+.clone-process-accent-card {
+  position: relative;
+  border-radius: 14px;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  background: var(--fill);
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.1);
+}
+
+.accent-card-img {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  display: block;
+}
+
+.accent-card-label {
+  padding: 10px 14px;
+  font: 400 9px "PP Neue Montreal Mono", monospace;
+  color: var(--muted);
+  letter-spacing: 0.06em;
+  border-top: 1px solid var(--line);
+  background: var(--surface);
+}
+
+.clone-process-stages-col {
+  display: flex;
+  flex-direction: column;
+  position: relative;
+}
+
+.clone-process-row {
+  display: grid;
+  grid-template-columns: 80px 1fr;
+  gap: 28px;
+  padding: 36px 0;
+  border-bottom: 1px solid var(--line);
+  transition: all 0.22s ease-out;
+}
+
+.clone-process-row.is-active,
+.clone-process-row:hover {
+  padding-left: 18px;
+  padding-right: 18px;
+  background: var(--fill);
+  border-radius: 8px;
+}
+
+.stage-num-col {
+  font-family: "PP Neue Montreal Mono", monospace;
+  font-size: clamp(2.4rem, 4.2vw, 3.6rem);
+  font-weight: 300;
+  line-height: 0.9;
+  color: var(--muted);
+  opacity: 0.45;
+  transition: all 0.2s;
+}
+
+.clone-process-row:hover .stage-num-col,
+.clone-process-row.is-active .stage-num-col {
+  opacity: 1;
+  color: var(--ink);
+  transform: translateX(2px);
+}
+
+.stage-title-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+.stage-title {
+  font-family: "Oracle", sans-serif;
+  font-size: clamp(1.3rem, 2vw, 1.7rem);
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+  margin: 0;
+}
+
+.stage-pill-tag {
+  font: 400 10px "PP Neue Montreal Mono", monospace;
+  letter-spacing: 0.04em;
+  color: var(--muted);
+  background: var(--surface);
+  padding: 5px 13px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+}
+
+.stage-desc {
+  font-size: 0.98rem;
+  line-height: 1.65;
+  color: var(--muted);
+  margin: 0 0 18px;
+  max-width: 660px;
+}
+
+.stage-activities-row {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.stage-act-label {
+  font: 400 9px "PP Neue Montreal Mono", monospace;
+  letter-spacing: 0.08em;
+  color: var(--muted);
+}
+
+.stage-act-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.stage-act-item {
+  font: 400 10px "PP Neue Montreal Mono", monospace;
+  padding: 4px 10px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  color: var(--ink);
+}
+
+
+/* -------------------------------------------------------------------------
+   CHAPTER 03: WHY WITH ME? & CORE CAPABILITIES (Image 2 Clone)
+   ------------------------------------------------------------------------- */
+
+.clone-value-section {
+  margin-top: clamp(90px, 11vw, 150px);
+}
+
+.clone-value-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  flex-wrap: wrap;
+  gap: 20px;
+  border-bottom: 1px solid var(--line);
+  padding-bottom: 24px;
+  margin-bottom: 40px;
+}
+
+.bullet-kicker {
+  font: 400 11px/1 "PP Neue Montreal Mono", monospace;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--muted);
+  display: block;
+  margin-bottom: 10px;
+}
+
+.clone-value-title {
+  font-family: "Oracle", sans-serif;
+  font-size: clamp(2.2rem, 4.4vw, 3.4rem);
+  font-weight: 500;
+  letter-spacing: -0.03em;
+  color: var(--ink);
+  margin: 0;
+}
+
+.value-subnote {
+  font-size: 1rem;
+  line-height: 1.6;
+  color: var(--muted);
+  max-width: 420px;
+  margin: 0;
+}
+
+.clone-value-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 24px;
+}
+
+.clone-value-card {
+  border: 1px solid var(--line);
+  background: var(--fill);
+  border-radius: 10px;
+  padding: 34px 30px;
+  transition: all 0.25s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.clone-value-card:hover {
+  transform: translateY(-3px);
+  border-color: color-mix(in srgb, var(--ink) 25%, transparent);
+  box-shadow: 0 16px 36px rgba(0, 0, 0, 0.08);
+}
+
+.value-card-num {
+  font: 400 12px "PP Neue Montreal Mono", monospace;
+  color: var(--muted);
+  margin-bottom: 20px;
+}
+
+.value-card-title {
+  font-family: "Oracle", sans-serif;
+  font-size: 1.3rem;
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+  margin: 0 0 12px;
+}
+
+.value-card-desc {
+  font-size: 0.95rem;
+  line-height: 1.65;
+  color: var(--muted);
+  margin: 0;
+}
+
+/* Big Stacked Capabilities Display (Velisse Clone) */
+.clone-capabilities-section {
+  margin-top: clamp(80px, 10vw, 130px);
+}
+
+.capabilities-editorial-head {
+  border-bottom: 1px solid var(--line);
+  padding-bottom: 22px;
+  margin-bottom: 36px;
+}
+
+.capabilities-editorial-title {
+  font-family: "Oracle", sans-serif;
+  font-size: clamp(2.2rem, 4.2vw, 3.4rem);
+  font-weight: 500;
+  letter-spacing: -0.03em;
+  color: var(--ink);
+  margin: 0 0 10px;
+}
+
+.capabilities-editorial-sub {
+  font-size: 1rem;
+  color: var(--muted);
+  margin: 0;
+}
+
+.clone-big-capabilities-stack {
+  display: flex;
+  flex-direction: column;
+  border-top: 1px solid var(--line);
+}
+
+.cap-big-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 28px 12px;
+  border-bottom: 1px solid var(--line);
+  cursor: default;
+  transition: all 0.2s ease;
+}
+
+.cap-big-row:hover {
+  padding-left: 24px;
+  padding-right: 24px;
+  background: var(--fill);
+}
+
+.cap-text {
+  font-family: "Oracle", sans-serif;
+  font-size: clamp(1.8rem, 4.2vw, 3.8rem);
+  font-weight: 500;
+  letter-spacing: -0.03em;
+  color: var(--ink);
+  line-height: 1.1;
+  transition: transform 0.2s ease;
+}
+
+.cap-big-row:hover .cap-text {
+  transform: translateX(4px);
+}
+
+.cap-hover-arrow {
+  font-family: "PP Neue Montreal Mono", monospace;
+  font-size: 24px;
+  color: var(--muted);
+  opacity: 0;
+  transform: translateX(-10px);
+  transition: all 0.2s ease;
+}
+
+.cap-big-row:hover .cap-hover-arrow {
+  opacity: 1;
+  transform: translateX(0);
+  color: var(--ink);
+}
+
+/* Toolkit & Journey */
+.clone-toolkit-section,
+.clone-journey-section {
+  margin-top: clamp(80px, 9vw, 120px);
+}
+
+.toolkit-editorial-head,
+.journey-editorial-head {
+  border-bottom: 1px solid var(--line);
+  padding-bottom: 22px;
+  margin-bottom: 36px;
+}
+
+.toolkit-editorial-title,
+.journey-editorial-title {
+  font-family: "Oracle", sans-serif;
+  font-size: clamp(2rem, 3.8vw, 3rem);
+  font-weight: 500;
+  letter-spacing: -0.03em;
+  color: var(--ink);
+  margin: 0;
+}
+
+.clone-toolkit-grid {
+  display: grid;
+  grid-template-columns: 1fr 1.4fr;
+  gap: 32px;
+}
+
+.toolkit-card-col {
+  border: 1px solid var(--line);
+  background: var(--fill);
+  border-radius: 10px;
+  padding: 32px;
+}
+
+.toolkit-group-label {
+  font: 400 10px "PP Neue Montreal Mono", monospace;
+  letter-spacing: 0.1em;
+  color: var(--muted);
+  margin: 0 0 20px;
+}
+
+.toolkit-tools-list {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+}
+
+.toolkit-tool-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 16px;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  border-radius: 8px;
+  font: 500 11px "PP Neue Montreal Mono", monospace;
+  color: var(--ink);
+}
+
+.tool-bullet {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #10b981;
+}
+
+.toolkit-skills-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.skill-badge {
+  font: 400 11px "PP Neue Montreal Mono", monospace;
+  padding: 8px 14px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  color: var(--ink);
+  transition: border-color 0.2s;
+}
+
+.skill-badge:hover {
+  border-color: var(--ink);
+}
+
+.clone-journey-rows {
+  display: flex;
+  flex-direction: column;
+  border-top: 1px solid var(--line);
+}
+
+.clone-journey-row {
+  display: grid;
+  grid-template-columns: 240px 1fr;
+  gap: 32px;
+  padding: 32px 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.journey-role-name {
+  display: block;
+  font-family: "Oracle", sans-serif;
+  font-size: 1.15rem;
+  font-weight: 500;
+  color: var(--ink);
+  margin-bottom: 6px;
+}
+
+.journey-period-tag {
+  display: inline-block;
+  font: 400 10px "PP Neue Montreal Mono", monospace;
+  letter-spacing: 0.06em;
+  color: var(--muted);
+  text-transform: uppercase;
+}
+
+.journey-focus-title {
+  font-family: "Oracle", sans-serif;
+  font-size: 1.15rem;
+  font-weight: 500;
+  color: var(--ink);
+  margin: 0 0 8px;
+}
+
+.journey-desc-text {
+  font-size: 0.95rem;
+  line-height: 1.65;
+  color: var(--muted);
+  margin: 0;
+}
+
+
+/* -------------------------------------------------------------------------
+   CHAPTER 04: DARK BANNER CTA (Image 2 Bottom Clone)
+   ------------------------------------------------------------------------- */
+
+.clone-dark-cta-section {
+  margin-top: clamp(90px, 11vw, 140px);
+  margin-bottom: 30px;
+}
+
+.clone-dark-cta-card {
+  background: #090909;
+  color: #f4f4f4;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 16px;
+  padding: clamp(48px, 7vw, 84px) clamp(24px, 5vw, 60px);
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  box-shadow: 0 30px 70px rgba(0, 0, 0, 0.28);
+  position: relative;
+  overflow: hidden;
+}
+
+.dark-cta-title {
+  font-family: "Oracle", sans-serif;
+  font-size: clamp(2.2rem, 4.4vw, 3.8rem);
+  font-weight: 500;
+  letter-spacing: -0.035em;
+  color: #ffffff;
+  margin: 0 0 18px;
+  max-width: 720px;
+  line-height: 1.08;
+}
+
+.dark-cta-desc {
+  font-size: 1.05rem;
+  line-height: 1.6;
+  color: #a1a1a1;
+  max-width: 580px;
+  margin: 0 0 36px;
+}
+
+.dark-cta-buttons {
+  display: flex;
+  gap: 14px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.btn-editorial.light-invert {
+  background: #ffffff;
+  color: #090909;
+  border: 1px solid #ffffff;
+  font-weight: 600;
+}
+
+.btn-editorial.light-invert:hover {
+  background: #eaeaea;
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(255, 255, 255, 0.2);
+}
+
+.btn-editorial.dark-outline {
+  background: transparent;
+  color: #ffffff;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+}
+
+.btn-editorial.dark-outline:hover {
+  border-color: #ffffff;
+  background: rgba(255, 255, 255, 0.08);
+  transform: translateY(-2px);
+}
+
+/* Responsive adjustments for clone layout */
+@media (max-width: 960px) {
+  .clone-hero-header {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+  .clone-hero-split {
+    grid-template-columns: 1fr;
+    gap: 40px;
+  }
+  .clone-portrait-frame {
+    max-width: 380px;
+    margin: 0 auto;
+  }
+  .clone-portrait-captions {
+    max-width: 380px;
+    margin-inline: auto;
+  }
+  .clone-process-layout {
+    grid-template-columns: 1fr;
+    gap: 36px;
+  }
+  .clone-process-left {
+    position: static;
+  }
+  .clone-process-accent-card {
+    position: static;
+    max-width: 360px;
+    margin-bottom: 24px;
+  }
+  .clone-value-grid {
+    grid-template-columns: 1fr;
+  }
+  .clone-toolkit-grid {
+    grid-template-columns: 1fr;
+  }
+  .clone-journey-row {
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+}
+
+
+/* Lab */
+.lab-page {
+  padding-top: 76px;
+  background: var(--surface);
+}
+.lab-intro {
+  padding: 75px 0 90px;
+  display: grid;
+  grid-template-columns: 1fr 2fr;
+  gap: 30px;
+}
+.lab-intro h1 {
+  grid-column: 2;
+  margin: 0;
+  font-size: clamp(52px, 8vw, 118px);
+  font-weight: 400;
+  line-height: 0.84;
+  letter-spacing: -0.075em;
+}
+.lab-intro > p:last-child {
+  grid-column: 2;
+  width: min(480px, 100%);
+  margin: 20px 0 0;
+  color: var(--muted);
+  font-size: 15px;
+  line-height: 1.5;
+}
+.lab-catalogue {
+  width: calc(100% - 28px);
+  margin: 0 auto 120px;
+}
+.lab-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 55px 10px;
+}
+.experiment {
+  display: block;
+  min-width: 0;
+  text-decoration: none;
+}
+.experiment-image {
+  position: relative;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  background: var(--fill);
+}
+.experiment-image img {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+  transition: transform 0.9s cubic-bezier(0.2, 0.75, 0.2, 1);
+}
+.experiment:hover img {
+  transform: scale(1.045);
+}
+.experiment-image > span {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  padding: 5px 7px;
+  border-radius: 5px;
+  background: rgba(250, 250, 248, 0.86);
+  color: #1e1e1e;
+  font:
+    400 8px "PP Neue Montreal Mono",
+    monospace;
+  backdrop-filter: blur(8px);
+}
+.experiment-meta {
+  display: flex;
+  justify-content: space-between;
+  gap: 15px;
+  padding: 12px 2px;
+}
+.experiment-meta h2 {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 450;
+}
+.experiment-meta > div {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  color: var(--muted);
+  font:
+    400 8px "PP Neue Montreal Mono",
+    monospace;
+}
+.experiment-meta b {
+  padding: 3px 5px;
+  border-radius: 4px;
+  background: var(--fill);
+  color: var(--ink);
+  font-weight: 400;
+}
+.lab-list {
+  display: flex;
+  flex-direction: column;
+}
+.lab-list .experiment {
+  display: grid;
+  grid-template-columns: 120px 1fr;
+  border-top: 1px solid var(--line);
+}
+.lab-list .experiment-image {
+  aspect-ratio: 4 / 3;
+}
+.lab-list .experiment-meta {
+  align-items: center;
+  padding-inline: 20px;
+}
+.lab-list .experiment-meta h2 {
+  font-size: clamp(24px, 4vw, 58px);
+  letter-spacing: -0.04em;
+}
+.lab-wheel {
+  height: min(660px, calc(100svh - 155px));
+  padding: 45px 34vw;
+  display: flex;
+  align-items: center;
+  gap: 4vw;
+  overflow-x: auto;
+  overflow-y: hidden;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+}
+.lab-wheel::-webkit-scrollbar {
+  display: none;
+}
+.lab-wheel .experiment {
+  width: min(37vw, 510px);
+  flex: 0 0 auto;
+  scroll-snap-align: center;
+  transform: rotate(-2deg);
+  transition:
+    transform 0.55s cubic-bezier(0.2, 0.75, 0.2, 1),
+    opacity 0.4s ease;
+}
+.lab-wheel .experiment:nth-child(even) {
+  transform: translateY(7%) rotate(2.5deg);
+}
+.lab-wheel .experiment:hover {
+  transform: translateY(-2%) rotate(0) scale(1.03);
+}
+.lab-switcher {
+  position: fixed;
+  z-index: 15;
+  left: 50%;
+  bottom: 16px;
+  translate: -50%;
+  display: flex;
+  padding: 4px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--chrome);
+  box-shadow: var(--shadow);
+  backdrop-filter: blur(14px);
+}
+.lab-switcher button {
+  padding: 8px 11px;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  font-size: 10px;
+}
+.lab-switcher button.active {
+  background: var(--fill);
+}
+
+
+
+/* =========================================================================
+   CONTACT PAGE — ARCHANA · UI/UX DESIGNER
+   ========================================================================= */
+
+.contact-page {
+  min-height: 100svh;
+  padding-top: 86px;
+  padding-bottom: 120px;
+  background: var(--surface);
+  color: var(--ink);
+  overflow-x: hidden;
+}
+
+.hero-kicker-pill,
+.hero-status-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font: 400 10px/1 "PP Neue Montreal Mono", monospace;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 7px 14px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: var(--fill);
+  color: var(--muted);
+}
+
+.live-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #10b981;
+  box-shadow: 0 0 10px rgba(16, 185, 129, 0.6);
+  animation: pulseDot 2.2s infinite ease-in-out;
+}
+
+.contact-hero-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  padding-bottom: 24px;
+  border-bottom: 1px solid var(--line);
+}
+
+.contact-hero-editorial {
+  margin-top: 36px;
+  padding-bottom: 36px;
+  border-bottom: 1px solid var(--line);
+}
+
+.contact-hero-heading {
+  font-family: "Oracle", sans-serif;
+  font-size: clamp(2.4rem, 5.2vw, 4.2rem);
+  font-weight: 500;
+  line-height: 1.08;
+  letter-spacing: -0.035em;
+  color: var(--ink);
+  max-width: 840px;
+  margin: 0 0 18px;
+}
+
+.contact-hero-desc {
+  font-size: clamp(1.05rem, 1.3vw, 1.2rem);
+  line-height: 1.65;
+  color: var(--muted);
+  max-width: 680px;
+  margin: 0 0 14px;
+}
+
+.contact-hero-subnote {
+  font: 400 11px/1.4 "PP Neue Montreal Mono", monospace;
+  letter-spacing: 0.06em;
+  color: var(--muted);
+  text-transform: uppercase;
+}
+
+.contact-main-section {
+  margin-top: 48px;
+}
+
+.contact-editorial-layout {
+  display: grid;
+  grid-template-columns: 360px 1fr;
+  gap: 48px;
+  align-items: start;
+}
+
+/* Contact Sidebar */
+.contact-sidebar .contact-card-box {
+  border: 1px solid var(--line);
+  background: var(--fill);
+  border-radius: 12px;
+  padding: 28px;
+  display: flex;
+  flex-direction: column;
+  gap: 26px;
+}
+
+.sidebar-kicker {
+  font: 400 10px "PP Neue Montreal Mono", monospace;
+  letter-spacing: 0.1em;
+  color: var(--muted);
+  text-transform: uppercase;
+}
+
+.contact-direct-group {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  border-bottom: 1px solid var(--line);
+  padding-bottom: 22px;
+}
+
+.direct-label {
+  font: 400 9px "PP Neue Montreal Mono", monospace;
+  letter-spacing: 0.08em;
+  color: var(--muted);
+  text-transform: uppercase;
+}
+
+.direct-email-link {
+  font-family: "Oracle", sans-serif;
+  font-size: 1.25rem;
+  font-weight: 500;
+  color: var(--ink);
+  text-decoration: none;
+  word-break: break-all;
+  transition: opacity 0.2s;
+}
+
+.direct-email-link:hover {
+  opacity: 0.75;
+}
+
+.btn-copy-email {
+  align-self: flex-start;
+  font: 400 10px "PP Neue Montreal Mono", monospace;
+  color: var(--muted);
+  background: var(--surface);
+  border: 1px solid var(--line);
+  padding: 5px 12px;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.btn-copy-email:hover {
+  border-color: var(--ink);
+  color: var(--ink);
+}
+
+.contact-socials-group {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.social-links-list {
+  list-style: none;
+  padding: 0;
+  margin: 6px 0 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.social-row-link {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 11px 14px;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  border-radius: 8px;
+  text-decoration: none;
+  font: 500 12px "PP Neue Montreal Mono", monospace;
+  color: var(--ink);
+  transition: all 0.2s;
+}
+
+.social-row-link:hover {
+  border-color: var(--ink);
+  transform: translateX(3px);
+}
+
+.arrow-glyph {
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.contact-meta-card {
+  border-top: 1px solid var(--line);
+  padding-top: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  font: 400 10px "PP Neue Montreal Mono", monospace;
+}
+
+.meta-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  color: var(--muted);
+}
+
+.meta-row b {
+  color: var(--ink);
+  font-weight: 500;
+}
+
+/* Contact Form Column */
+.contact-form-container {
+  border: 1px solid var(--line);
+  background: var(--fill);
+  border-radius: 12px;
+  padding: clamp(28px, 4vw, 44px);
+}
+
+.form-head-meta {
+  display: flex;
+  justify-content: space-between;
+  font: 400 10px "PP Neue Montreal Mono", monospace;
+  letter-spacing: 0.08em;
+  color: var(--muted);
+  border-bottom: 1px solid var(--line);
+  padding-bottom: 18px;
+  margin-bottom: 28px;
+}
+
+.contact-editorial-form {
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+}
+
+.form-field-group {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.field-label {
+  font: 400 10px "PP Neue Montreal Mono", monospace;
+  letter-spacing: 0.06em;
+  color: var(--muted);
+  text-transform: uppercase;
+}
+
+.field-label .req {
+  color: #ef4444;
+  margin-left: 2px;
+}
+
+.form-input,
+.form-textarea {
+  width: 100%;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  color: var(--ink);
+  border-radius: 8px;
+  padding: 13px 16px;
+  font-family: "Oracle", sans-serif;
+  font-size: 14px;
+  outline: none;
+  transition: border-color 0.2s, box-shadow 0.2s;
+  box-sizing: border-box;
+}
+
+.form-input:focus,
+.form-textarea:focus {
+  border-color: var(--ink);
+  box-shadow: 0 0 0 1px var(--ink);
+}
+
+.project-type-selector {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.type-pill {
+  font: 400 11px "PP Neue Montreal Mono", monospace;
+  padding: 8px 14px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  color: var(--muted);
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.type-pill:hover {
+  border-color: var(--ink);
+  color: var(--ink);
+}
+
+.type-pill.is-active {
+  background: var(--ink);
+  color: var(--surface);
+  border-color: var(--ink);
+  font-weight: 500;
+}
+
+.form-foot-actions {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 16px;
+  margin-top: 10px;
+  padding-top: 20px;
+  border-top: 1px solid var(--line);
+}
+
+.form-direct-note {
+  font: 400 10px "PP Neue Montreal Mono", monospace;
+  color: var(--muted);
+  max-width: 380px;
+  margin: 0;
+  line-height: 1.5;
+}
+
+.form-direct-note code {
+  color: var(--ink);
+}
+
+.btn-submit {
+  padding: 13px 26px;
+  font-size: 12px;
+}
+
+.form-error-banner {
+  padding: 12px 16px;
+  border-radius: 8px;
+  background: rgba(239, 68, 68, 0.1);
+  border: 1px solid rgba(239, 68, 68, 0.3);
+  color: #ef4444;
+  font: 400 11px "PP Neue Montreal Mono", monospace;
+}
+
+.form-feedback-card.success {
+  text-align: center;
+  padding: 40px 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+}
+
+.feedback-badge {
+  font: 500 10px "PP Neue Montreal Mono", monospace;
+  padding: 4px 12px;
+  border-radius: 999px;
+  background: rgba(16, 185, 129, 0.15);
+  border: 1px solid #10b981;
+  color: #10b981;
+}
+
+.form-feedback-card.success h3 {
+  font-family: "Oracle", sans-serif;
+  font-size: 1.6rem;
+  color: var(--ink);
+  margin: 0;
+}
+
+.form-feedback-card.success p {
+  color: var(--muted);
+  max-width: 480px;
+  line-height: 1.6;
+  margin: 0 0 12px;
+}
+
+/* Contact Closing Section */
+.contact-closing-box {
+  margin-top: clamp(60px, 8vw, 100px);
+  padding-top: 36px;
+  border-top: 1px solid var(--line);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+.contact-closing-line {
+  font-family: "Oracle", sans-serif;
+  font-size: 1.2rem;
+  color: var(--ink);
+  margin: 0;
+}
+
+.contact-closing-signoff {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font: 400 11px "PP Neue Montreal Mono", monospace;
+  color: var(--muted);
+}
+
+.signoff-monogram {
+  color: var(--ink);
+  font-weight: 600;
+}
+
+
+.overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  display: grid;
+  place-items: center;
+  padding: 18px;
+  background: rgba(18, 18, 18, 0.3);
+  backdrop-filter: blur(8px);
+  animation: fade 0.25s ease;
+}
+@keyframes fade {
+  from {
+    opacity: 0;
+  }
+}
+.modal {
+  position: relative;
+  width: min(480px, 100%);
+  max-height: min(660px, 86vh);
+  padding: 18px;
+  overflow: auto;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: var(--surface);
+  box-shadow: 0 30px 80px rgba(0, 0, 0, 0.25);
+}
+.modal-close {
+  position: absolute;
+  z-index: 2;
+  top: 14px;
+  right: 14px;
+  width: 30px;
+  height: 30px;
+  border: 0;
+  border-radius: 50%;
+  background: var(--fill);
+  font: 300 21px/1 sans-serif;
+}
+.search-line {
+  height: 46px;
+  margin-right: 37px;
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  border-bottom: 1px solid var(--line);
+}
+.search-line svg {
+  width: 17px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.5;
+}
+.search-line input {
+  width: 100%;
+  outline: none;
+  border: 0;
+  background: transparent;
+  font-size: 14px;
+  color: var(--ink);
+}
+.modal-label {
+  margin: 22px 0 10px;
+  color: var(--muted);
+  font:
+    400 9px "PP Neue Montreal Mono",
+    monospace;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+.result {
+  display: flex;
+  justify-content: space-between;
+  padding: 11px 8px;
+  border-radius: 7px;
+  text-decoration: none;
+  font-size: 13px;
+}
+.result:hover {
+  background: var(--fill);
+}
+.result small,
+.news-meta {
+  color: var(--muted);
+  font:
+    400 10px "PP Neue Montreal Mono",
+    monospace;
+}
+.modal-news h2 {
+  margin: 18px 0 4px;
+  font-size: 22px;
+  font-weight: 500;
+  letter-spacing: -0.03em;
+}
+.news-copy {
+  margin: 0;
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.5;
+}
+.news-meta {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 12px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid var(--line);
+}
+.mobile-menu {
+  display: flex;
+  flex-direction: column;
+  padding-top: 30px;
+}
+.mobile-menu a {
+  display: flex;
+  align-items: baseline;
+  gap: 18px;
+  padding: 14px 4px;
+  border-bottom: 1px solid var(--line);
+  font-size: 28px;
+  letter-spacing: -0.04em;
+  text-decoration: none;
+}
+.mobile-menu small {
+  font:
+    400 9px "PP Neue Montreal Mono",
+    monospace;
+  color: var(--muted);
+}
+
+/* =========================================================================
+   FLEXSHFT Inner Case Study Page
+   ========================================================================= */
+
+.flexshft-page {
+  padding-top: 72px;
+  padding-bottom: 120px;
+  background: var(--surface);
+  color: var(--ink);
+  min-height: 100svh;
+}
+
+.cs-topbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 16px;
+  padding: 16px 0;
+  border-bottom: 1px solid var(--line);
+  margin-bottom: 50px;
+}
+
+.cs-back-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 18px;
+  border-radius: 9999px;
+  border: 1px solid var(--line);
+  background: var(--fill);
+  color: var(--ink);
+  font:
+    500 12px/1 "PP Neue Montreal Mono",
+    monospace;
+  cursor: pointer;
+  transition: all 0.25s ease;
+}
+
+.cs-back-btn:hover {
+  background: var(--ink);
+  color: var(--surface);
+  transform: translateX(-3px);
+}
+
+.cs-topbar-meta {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.cs-meta-pill {
+  font:
+    400 10px/1 "PP Neue Montreal Mono",
+    monospace;
+  padding: 5px 11px;
+  border-radius: 6px;
+  border: 1px solid var(--line);
+  color: var(--muted);
+  letter-spacing: 0.05em;
+}
+
+.cs-meta-live {
+  color: #10b981;
+  border-color: rgba(16, 185, 129, 0.4);
+  background: rgba(16, 185, 129, 0.08);
+}
+
+.cs-view-toggle {
+  display: flex;
+  gap: 4px;
+  background: var(--fill);
+  padding: 3px;
+  border-radius: 8px;
+  border: 1px solid var(--line);
+}
+
+.cs-toggle-btn {
+  padding: 6px 14px;
+  border-radius: 6px;
+  font-size: 11px;
+  font-weight: 500;
+  border: none;
+  background: transparent;
+  color: var(--muted);
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.cs-toggle-btn.active {
+  background: var(--ink);
+  color: var(--surface);
+}
+
+/* Hero Section */
+.cs-hero-dark-block {
+  --ink: #f4f4f4;
+  --muted: rgba(244, 244, 244, 0.65);
+  --line: rgba(255, 255, 255, 0.12);
+  padding: 40px 0 80px;
+  margin-bottom: 70px;
+  color: var(--ink);
+  background: radial-gradient(circle at 50% 0%, #1f1f26 0%, #0d0d10 65%, #050507 100%);
+  border-bottom: 1px solid var(--line);
+}
+
+.cs-hero-inner {
+  display: flex;
+  flex-direction: column;
+}
+
+.cs-hero {
+  margin-bottom: 80px;
+}
+
+.cs-hero-kicker {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font:
+    400 11px/1 "PP Neue Montreal Mono",
+    monospace;
+  color: var(--muted);
+  letter-spacing: 0.1em;
+  margin-bottom: 20px;
+}
+
+.cs-hero-title {
+  font-size: clamp(52px, 9.5vw, 120px);
+  font-weight: 400;
+  line-height: 0.9;
+  letter-spacing: -0.04em;
+  margin: 0 0 24px;
+}
+
+.cs-hero-lead {
+  font-size: clamp(16px, 1.8vw, 22px);
+  color: var(--muted);
+  max-width: 840px;
+  line-height: 1.5;
+  margin: 0 0 48px;
+}
+
+.cs-hero-frame {
+  position: relative;
+  width: 100%;
+  border-radius: 18px;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  background: #000;
+  box-shadow: 0 35px 85px rgba(0, 0, 0, 0.7);
+}
+
+.cs-hero-img {
+  width: 100%;
+  height: auto;
+  display: block;
+  object-fit: cover;
+}
+
+.cs-frame-glow {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(circle at 50% 10%, rgba(255, 255, 255, 0.08), transparent 70%);
+}
+
+/* Full Presentation Sheet View */
+.cs-sheet-section {
+  margin-bottom: 80px;
+}
+
+.cs-sheet-header {
+  margin-bottom: 24px;
+}
+
+.cs-sheet-header h2 {
+  font-size: 28px;
+  margin: 0 0 8px;
+}
+
+.cs-sheet-header p {
+  color: var(--muted);
+  margin: 0;
+  font-size: 14px;
+}
+
+.cs-sheet-wrap {
+  width: 100%;
+  max-width: 960px;
+  margin: 0 auto;
+  border-radius: 14px;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  background: #0a0a0a;
+  box-shadow: 0 25px 60px rgba(0, 0, 0, 0.6);
+}
+
+.cs-sheet-img {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+/* Metadata Grid */
+.cs-spec-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 16px;
+  margin-bottom: 80px;
+}
+
+.cs-spec-cell {
+  padding: 24px 26px;
+  border-radius: 12px;
+  background: var(--fill);
+  border: 1px solid var(--line);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.spec-label {
+  font:
+    400 10px/1 "PP Neue Montreal Mono",
+    monospace;
+  color: var(--muted);
+  letter-spacing: 0.1em;
+}
+
+.spec-value {
+  font-size: 15px;
+  font-weight: 500;
+  color: var(--ink);
+  line-height: 1.35;
+}
+
+/* Editorial Narrative Section */
+.cs-editorial-section {
+  margin-bottom: 90px;
+}
+
+.cs-editorial-header {
+  margin-bottom: 28px;
+}
+
+.cs-editorial-header h2 {
+  font-size: clamp(28px, 4.2vw, 52px);
+  margin: 12px 0 0;
+  font-weight: 400;
+  letter-spacing: -0.02em;
+}
+
+.cs-editorial-columns {
+  display: grid;
+  grid-template-columns: 1.2fr 1fr;
+  gap: 48px;
+  font-size: 16px;
+  line-height: 1.65;
+  color: var(--muted);
+}
+
+.cs-lead-paragraph {
+  font-size: clamp(18px, 2vw, 22px);
+  font-weight: 400;
+  color: var(--ink);
+  line-height: 1.5;
+  margin: 0;
+}
+
+/* Sectors Section */
+.cs-sectors-section {
+  margin-bottom: 90px;
+}
+
+.cs-sectors-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 18px;
+}
+
+.cs-sector-card {
+  padding: 26px 24px;
+  border-radius: 16px;
+  background: var(--fill);
+  border: 1px solid var(--line);
+  display: flex;
+  flex-direction: column;
+}
+
+.sector-card-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 16px;
+}
+
+.sector-icon {
+  font-size: 28px;
+}
+
+.sector-badge {
+  font:
+    600 10px/1 "PP Neue Montreal Mono",
+    monospace;
+  padding: 4px 8px;
+  border-radius: 4px;
+  letter-spacing: 0.05em;
+}
+
+.cs-sector-card h3 {
+  font-size: 18px;
+  margin: 0 0 8px;
+  color: var(--ink);
+}
+
+.sector-roles {
+  font-size: 13px;
+  color: var(--muted);
+  margin: 0 0 20px;
+  flex-grow: 1;
+  line-height: 1.45;
+}
+
+.sector-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-top: 1px solid var(--line);
+  padding-top: 14px;
+  font-size: 11px;
+}
+
+.sector-avg {
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.sector-rate-tag {
+  color: #10b981;
+  font:
+    500 10px/1 "PP Neue Montreal Mono",
+    monospace;
+}
+
+/* User Flow Journey Diagram */
+.cs-flow-diagram-section {
+  margin-bottom: 90px;
+}
+
+.cs-journey-grid {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+  background: var(--fill);
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  padding: 28px 24px;
+}
+
+.journey-node {
+  flex: 1 1 160px;
+  padding: 20px 18px;
+  background: rgba(0, 0, 0, 0.35);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+}
+:root[data-theme="light"] .journey-node {
+  background: var(--surface);
+}
+
+.journey-num {
+  font:
+    500 10px/1 "PP Neue Montreal Mono",
+    monospace;
+  color: #10b981;
+  display: block;
+  margin-bottom: 8px;
+}
+
+.journey-node h4 {
+  font-size: 14px;
+  margin: 0 0 6px;
+  color: var(--ink);
+}
+
+.journey-node p {
+  font-size: 12px;
+  color: var(--muted);
+  margin: 0;
+  line-height: 1.4;
+}
+
+.journey-arrow {
+  color: var(--muted);
+  font-size: 20px;
+  font-weight: 700;
+  padding: 0 4px;
+}
+
+.journey-node-success {
+  border-color: rgba(16, 185, 129, 0.4);
+  background: rgba(16, 185, 129, 0.08);
+}
+
+/* Employer Management Dashboard */
+.cs-employer-section {
+  margin-bottom: 90px;
+}
+
+.cs-employer-dashboard-card {
+  --ink: #f4f4f4;
+  --muted: rgba(244, 244, 244, 0.6);
+  --line: rgba(255, 255, 255, 0.1);
+  border-radius: 20px;
+  overflow: hidden;
+  color: var(--ink);
+  border: 1px solid var(--line);
+  background: #0d0d10;
+  box-shadow: 0 30px 80px rgba(0, 0, 0, 0.7);
+}
+
+.dashboard-topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 22px;
+  background: #141418;
+  border-bottom: 1px solid var(--line);
+  font-size: 11px;
+  color: var(--muted);
+  font-family: "PP Neue Montreal Mono", monospace;
+}
+
+.dashboard-dots {
+  display: flex;
+  gap: 6px;
+}
+
+.dashboard-dots span {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  display: inline-block;
+}
+
+.dashboard-dots span:nth-child(1) {
+  background: #ef4444;
+}
+.dashboard-dots span:nth-child(2) {
+  background: #f59e0b;
+}
+.dashboard-dots span:nth-child(3) {
+  background: #10b981;
+}
+
+.dashboard-status {
+  color: #10b981;
+  font-weight: 600;
+}
+
+.dashboard-content {
+  padding: 26px;
+}
+
+.dashboard-stat-row {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 14px;
+  margin-bottom: 24px;
+}
+
+.d-stat {
+  padding: 16px;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid var(--line);
+}
+
+.d-stat-label {
+  display: block;
+  font:
+    400 9px/1 "PP Neue Montreal Mono",
+    monospace;
+  color: var(--muted);
+  margin-bottom: 6px;
+  letter-spacing: 0.05em;
+}
+
+.d-stat-val {
+  display: block;
+  font-size: 16px;
+  font-weight: 600;
+  color: #fff;
+}
+
+.dashboard-table {
+  width: 100%;
+  border-radius: 12px;
+  overflow-x: auto;
+  border: 1px solid var(--line);
+}
+
+.table-header {
+  display: grid;
+  grid-template-columns: 1.5fr 1.5fr 1.2fr 1.5fr 1fr 1fr;
+  padding: 12px 18px;
+  background: rgba(255, 255, 255, 0.04);
+  font:
+    500 10px/1 "PP Neue Montreal Mono",
+    monospace;
+  color: var(--muted);
+  border-bottom: 1px solid var(--line);
+  min-width: 680px;
+}
+
+.table-row {
+  display: grid;
+  grid-template-columns: 1.5fr 1.5fr 1.2fr 1.5fr 1fr 1fr;
+  padding: 14px 18px;
+  border-bottom: 1px solid var(--line);
+  align-items: center;
+  color: #d4d4d8;
+  font-size: 12px;
+  min-width: 680px;
+}
+
+.table-row:last-child {
+  border-bottom: none;
+}
+
+.col-worker {
+  font-weight: 600;
+  color: #fff;
+}
+
+.status-badge {
+  padding: 3px 8px;
+  border-radius: 4px;
+  font:
+    600 9px/1 "PP Neue Montreal Mono",
+    monospace;
+  display: inline-block;
+  width: fit-content;
+}
+
+.status-active {
+  background: rgba(16, 185, 129, 0.15);
+  color: #10b981;
+  border: 1px solid rgba(16, 185, 129, 0.3);
+}
+
+.status-transit {
+  background: rgba(245, 158, 11, 0.15);
+  color: #f59e0b;
+  border: 1px solid rgba(245, 158, 11, 0.3);
+}
+
+/* Problem vs Solution */
+.cs-dossier-duo {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+  margin-bottom: 80px;
+}
+
+.cs-dossier-card {
+  padding: 38px 34px;
+  border-radius: 16px;
+  background: var(--fill);
+  border: 1px solid var(--line);
+}
+
+.cs-dossier-card h3 {
+  font-size: 24px;
+  margin: 14px 0 16px;
+}
+
+.cs-dossier-card p {
+  color: var(--muted);
+  line-height: 1.6;
+  font-size: 15px;
+  margin-bottom: 28px;
+}
+
+.cs-card-highlight {
+  border-color: rgba(16, 185, 129, 0.3);
+  background: linear-gradient(180deg, rgba(16, 185, 129, 0.05) 0%, var(--fill) 100%);
+}
+
+.cs-stat-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.cs-stat-list li {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px 0;
+  border-top: 1px solid var(--line);
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.cs-stat-list li b {
+  color: var(--ink);
+  font-weight: 600;
+  font-size: 14px;
+}
+
+/* Interactive Simulator */
+.cs-interactive-section {
+  margin-bottom: 90px;
+}
+
+.cs-section-head {
+  display: flex;
+  align-items: flex-start;
+  gap: 24px;
+  margin-bottom: 40px;
+}
+
+.section-num {
+  font:
+    400 13px/1 "PP Neue Montreal Mono",
+    monospace;
+  color: var(--muted);
+  padding: 6px 12px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+}
+
+.cs-section-head h2 {
+  font-size: clamp(26px, 3.5vw, 42px);
+  margin: 0 0 10px;
+}
+
+.cs-section-head p {
+  color: var(--muted);
+  margin: 0;
+  font-size: 15px;
+}
+
+.cs-mockup-wrapper {
+  display: grid;
+  grid-template-columns: minmax(320px, 400px) 1fr;
+  gap: 50px;
+  align-items: center;
+}
+
+.cs-phone-shell {
+  background: #0d0d10;
+  border: 2px solid #27272a;
+  border-radius: 38px;
+  padding: 22px 18px 24px;
+  box-shadow: 0 30px 80px rgba(0, 0, 0, 0.8);
+}
+
+.cs-phone-notch {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0 8px 16px;
+  font-size: 11px;
+  color: #71717a;
+}
+
+.phone-speaker {
+  width: 50px;
+  height: 4px;
+  border-radius: 9999px;
+  background: #27272a;
+}
+
+.cs-phone-userbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 8px 6px 16px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  margin-bottom: 16px;
+}
+
+.cs-user-info {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.cs-user-avatar {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #10b981 0%, #0284c7 100%);
+  color: #fff;
+  font-weight: 700;
+  font-size: 12px;
+  display: grid;
+  place-items: center;
+}
+
+.cs-user-name {
+  margin: 0;
+  font-size: 13px;
+  font-weight: 600;
+  color: #fff;
+}
+
+.cs-user-location {
+  margin: 2px 0 0;
+  font-size: 10px;
+  color: #a1a1aa;
+}
+
+.cs-pill-badge {
+  font:
+    600 9px/1 "PP Neue Montreal Mono",
+    monospace;
+  padding: 4px 8px;
+  border-radius: 9999px;
+  background: rgba(16, 185, 129, 0.15);
+  color: #10b981;
+  border: 1px solid rgba(16, 185, 129, 0.35);
+}
+
+.cs-filter-row {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 16px;
+  padding: 0 4px;
+}
+
+.cs-filter-pill {
+  padding: 6px 12px;
+  border-radius: 9999px;
+  font-size: 11px;
+  border: 1px solid #27272a;
+  background: transparent;
+  color: #a1a1aa;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.cs-filter-pill.active {
+  background: #fff;
+  color: #000;
+  border-color: #fff;
+  font-weight: 600;
+}
+
+.cs-shift-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.cs-shift-card {
+  background: #18181b;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 16px;
+  padding: 16px;
+  transition: all 0.25s ease;
+}
+
+.cs-shift-card.claimed {
+  border-color: #10b981;
+  background: #10261e;
+}
+
+.cs-card-topline {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 10px;
+}
+
+.cs-fit-pill {
+  font:
+    600 10px/1 "PP Neue Montreal Mono",
+    monospace;
+  padding: 3px 8px;
+  border-radius: 4px;
+}
+
+.cs-company-rating {
+  font-size: 11px;
+  color: #facc15;
+}
+
+.cs-card-body {
+  display: flex;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+
+.cs-company-avatar {
+  font-size: 24px;
+  width: 40px;
+  height: 40px;
+  border-radius: 10px;
+  background: #27272a;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+}
+
+.cs-role-details h4 {
+  margin: 0 0 2px;
+  font-size: 14px;
+  font-weight: 600;
+  color: #fff;
+}
+
+.cs-company-title {
+  margin: 0 0 4px;
+  font-size: 11px;
+  color: #a1a1aa;
+}
+
+.cs-meta-text {
+  margin: 0;
+  font-size: 10px;
+  color: #71717a;
+  line-height: 1.35;
+}
+
+.cs-card-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-top: 10px;
+  border-top: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.cs-pay-block {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+}
+
+.cs-pay-total {
+  font-size: 16px;
+  font-weight: 700;
+  color: #fff;
+}
+
+.cs-pay-rate {
+  font-size: 11px;
+  color: #a1a1aa;
+}
+
+.cs-claim-btn {
+  padding: 7px 15px;
+  border-radius: 9999px;
+  font-size: 11px;
+  font-weight: 600;
+  border: none;
+  background: #fff;
+  color: #000;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.cs-claim-btn.is-claimed {
+  background: #10b981;
+  color: #fff;
+}
+
+.cs-phone-side-notes {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.cs-note-box {
+  padding: 24px 28px;
+  border-radius: 14px;
+  background: var(--fill);
+  border: 1px solid var(--line);
+}
+
+.cs-note-box h4 {
+  margin: 0 0 8px;
+  font-size: 16px;
+  color: var(--ink);
+}
+
+.cs-note-box p {
+  margin: 0;
+  font-size: 14px;
+  color: var(--muted);
+  line-height: 1.5;
+}
+
+/* 5-Step Core Lifecycle */
+.cs-flow-section {
+  margin-bottom: 90px;
+}
+
+.cs-flow-steps {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 16px;
+}
+
+.cs-step-item {
+  padding: 26px 22px;
+  border-radius: 12px;
+  background: var(--fill);
+  border: 1px solid var(--line);
+  display: flex;
+  flex-direction: column;
+}
+
+.step-idx {
+  font:
+    500 10px/1 "PP Neue Montreal Mono",
+    monospace;
+  color: #10b981;
+  margin-bottom: 12px;
+}
+
+.cs-step-item h3 {
+  font-size: 18px;
+  margin: 0 0 10px;
+}
+
+.cs-step-item p {
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.5;
+  margin: 0;
+}
+
+/* Brand Identity Section */
+.cs-identity-section {
+  margin-bottom: 90px;
+}
+
+.cs-identity-canvas {
+  padding: 44px;
+  border-radius: 18px;
+  background: var(--fill);
+  border: 1px solid var(--line);
+  display: flex;
+  flex-direction: column;
+  gap: 36px;
+}
+
+.cs-logo-hero {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+}
+
+.cs-brand-glyph {
+  width: 90px;
+  height: 90px;
+}
+
+.cs-wordmark span {
+  display: block;
+  font-size: 28px;
+  font-weight: 700;
+  letter-spacing: 0.15em;
+  color: var(--ink);
+}
+
+.cs-wordmark small {
+  display: block;
+  font:
+    400 10px/1 "PP Neue Montreal Mono",
+    monospace;
+  color: var(--muted);
+  letter-spacing: 0.2em;
+  margin-top: 6px;
+}
+
+.cs-palette-row {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+  gap: 12px;
+}
+
+.cs-swatch {
+  height: 80px;
+  border-radius: 10px;
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  border: 1px solid var(--line);
+}
+
+.cs-swatch span {
+  font:
+    600 11px/1 "PP Neue Montreal Mono",
+    monospace;
+}
+
+.cs-swatch small {
+  font-size: 10px;
+  opacity: 0.8;
+  margin-top: 3px;
+}
+
+/* Mockup Showcase Blocks */
+.cs-media-block {
+  margin-bottom: 90px;
+}
+
+.cs-mockup-showcase {
+  border-radius: 20px;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  background: #111114;
+  box-shadow: 0 30px 80px rgba(0, 0, 0, 0.7);
+  margin-bottom: 24px;
+}
+
+.cs-showcase-img {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.cs-showcase-grid-notes {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+}
+
+.cs-quad-legend {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 16px;
+  margin-top: 24px;
+}
+
+.legend-item {
+  padding: 24px 20px;
+  border-radius: 14px;
+  background: var(--fill);
+  border: 1px solid var(--line);
+}
+
+.legend-idx {
+  font:
+    500 11px/1 "PP Neue Montreal Mono",
+    monospace;
+  color: #10b981;
+  margin-bottom: 10px;
+  display: block;
+}
+
+.legend-item h4 {
+  margin: 0 0 8px;
+  font-size: 15px;
+}
+
+.legend-item p {
+  margin: 0;
+  font-size: 13px;
+  color: var(--muted);
+  line-height: 1.45;
+}
+
+/* Chat Feature Section */
+.cs-chat-feature-section {
+  margin-bottom: 90px;
+}
+
+.cs-chat-grid {
+  display: grid;
+  grid-template-columns: minmax(320px, 460px) 1fr;
+  gap: 48px;
+  align-items: center;
+}
+
+.cs-chat-visual {
+  border-radius: 22px;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  background: #0c0c0e;
+  box-shadow: 0 25px 70px rgba(0, 0, 0, 0.75);
+}
+
+.cs-chat-img {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.cs-chat-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.cs-chat-copy h2 {
+  font-size: clamp(26px, 3.5vw, 40px);
+  margin: 0;
+}
+
+.cs-chat-lead {
+  font-size: 16px;
+  color: var(--muted);
+  margin: 0;
+  line-height: 1.5;
+}
+
+.cs-chat-bullets {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  margin-top: 10px;
+}
+
+.bullet-card {
+  padding: 18px 22px;
+  border-radius: 14px;
+  background: var(--fill);
+  border: 1px solid var(--line);
+}
+
+.bullet-pill {
+  font:
+    600 9px/1 "PP Neue Montreal Mono",
+    monospace;
+  padding: 3px 8px;
+  border-radius: 4px;
+  background: rgba(16, 185, 129, 0.15);
+  color: #10b981;
+  margin-bottom: 8px;
+  display: inline-block;
+  letter-spacing: 0.05em;
+}
+
+.bullet-card h4 {
+  margin: 0 0 6px;
+  font-size: 15px;
+}
+
+.bullet-card p {
+  margin: 0;
+  font-size: 13px;
+  color: var(--muted);
+  line-height: 1.4;
+}
+
+/* Brand Showcase Grid Duo */
+.cs-brand-showcase-section {
+  margin-bottom: 90px;
+}
+
+.cs-brand-grid-duo {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+}
+
+.cs-brand-card {
+  --ink: #f4f4f4;
+  --muted: rgba(244, 244, 244, 0.7);
+  --line: rgba(255, 255, 255, 0.1);
+  border-radius: 18px;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  background: #111114;
+  box-shadow: 0 25px 60px rgba(0, 0, 0, 0.6);
+  display: flex;
+  flex-direction: column;
+}
+
+.cs-brand-img {
+  width: 100%;
+  height: auto;
+  display: block;
+  object-fit: cover;
+}
+
+.cs-card-caption {
+  padding: 14px 20px;
+  font:
+    500 11px/1 "PP Neue Montreal Mono",
+    monospace;
+  color: var(--muted);
+  letter-spacing: 0.1em;
+  background: rgba(0, 0, 0, 0.5);
+  border-top: 1px solid var(--line);
+}
+
+/* Philosophy Banner */
+.cs-quote-banner {
+  --ink: #f4f4f4;
+  --muted: rgba(244, 244, 244, 0.68);
+  padding: 60px 48px;
+  border-radius: 18px;
+  background: radial-gradient(circle at 50% 50%, rgba(16, 185, 129, 0.08) 0%, #0d0d10 100%);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  text-align: center;
+  margin-bottom: 90px;
+}
+
+.cs-quote-banner blockquote {
+  font-size: clamp(20px, 2.5vw, 32px);
+  font-weight: 400;
+  line-height: 1.45;
+  color: #f4f4f4;
+  max-width: 860px;
+  margin: 0 auto 20px;
+}
+
+.cs-quote-banner cite {
+  font:
+    400 12px/1 "PP Neue Montreal Mono",
+    monospace;
+  color: var(--muted);
+  font-style: normal;
+  letter-spacing: 0.05em;
+}
+
+/* Metrics Section */
+.cs-metrics-section {
+  margin-bottom: 100px;
+}
+
+.cs-metrics-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 18px;
+}
+
+.cs-metric-card {
+  padding: 30px 26px;
+  border-radius: 14px;
+  background: var(--fill);
+  border: 1px solid var(--line);
+}
+
+.metric-num {
+  display: block;
+  font-size: clamp(38px, 4.5vw, 54px);
+  font-weight: 500;
+  line-height: 1;
+  color: var(--ink);
+  margin-bottom: 12px;
+}
+
+.metric-label {
+  display: block;
+  font-size: 14px;
+  font-weight: 600;
+  margin-bottom: 8px;
+}
+
+.metric-desc {
+  font-size: 12px;
+  color: var(--muted);
+  line-height: 1.45;
+  margin: 0;
+}
+
+/* Footer Navigation */
+.cs-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 16px;
+  padding-top: 40px;
+  border-top: 1px solid var(--line);
+}
+
+.cs-footer-back {
+  padding: 10px 22px;
+  border-radius: 9999px;
+  border: 1px solid var(--line);
+  background: var(--fill);
+  color: var(--ink);
+  font:
+    500 13px/1 "PP Neue Montreal Mono",
+    monospace;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.cs-footer-back:hover {
+  background: var(--ink);
+  color: var(--surface);
+}
+
+.cs-footer-copy {
+  font:
+    400 11px/1 "PP Neue Montreal Mono",
+    monospace;
+  color: var(--muted);
+  margin: 0;
+}
+
+/* HOTCOIN Case Study Accent Overrides (reuses Flexshft UI layout) */
+.hotcoin-page .cs-meta-live,
+.hotcoin-page .sector-rate-tag,
+.hotcoin-page .journey-num,
+.hotcoin-page .step-idx,
+.hotcoin-page .legend-idx {
+  color: #dc2626;
+}
+.hotcoin-page .cs-meta-live {
+  border-color: rgba(220, 38, 38, 0.4);
+  background: rgba(220, 38, 38, 0.08);
+}
+.hotcoin-page .journey-node-success {
+  border-color: rgba(220, 38, 38, 0.4);
+  background: rgba(220, 38, 38, 0.08);
+}
+.hotcoin-page .cs-card-highlight {
+  border-color: rgba(220, 38, 38, 0.3);
+  background: linear-gradient(180deg, rgba(220, 38, 38, 0.06) 0%, var(--fill) 100%);
+}
+.hotcoin-page .cs-user-avatar {
+  background: linear-gradient(135deg, #dc2626 0%, #f59e0b 100%);
+}
+.hotcoin-page .cs-pill-badge,
+.hotcoin-page .status-active {
+  background: rgba(220, 38, 38, 0.16);
+  color: #f87171;
+  border-color: rgba(220, 38, 38, 0.35);
+}
+.hotcoin-page .dashboard-status {
+  color: #f87171;
+}
+.hotcoin-page .cs-shift-card.claimed {
+  border-color: #dc2626;
+  background: #271214;
+}
+.hotcoin-page .cs-claim-btn.is-claimed {
+  background: #dc2626;
+  color: #fff;
+}
+.hotcoin-page .cs-quote-banner {
+  background: radial-gradient(circle at 50% 50%, rgba(220, 38, 38, 0.12) 0%, #0d0d10 100%);
+}
+.hotcoin-page .cs-hero-frame {
+  background: #ffffff;
+}
+.hc-wallet-mockup-wrap {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+.hc-wallet-mockup-img {
+  width: min(340px, 100%);
+  height: auto;
+  display: block;
+}
+
+/* TINY BITS OF LOVE Case Study Accent Overrides */
+.tiny-bits-page .cs-meta-live,
+.tiny-bits-page .sector-rate-tag,
+.tiny-bits-page .journey-num,
+.tiny-bits-page .step-idx,
+.tiny-bits-page .legend-idx {
+  color: #f43f5e;
+}
+.tiny-bits-page .cs-meta-live {
+  border-color: rgba(244, 63, 94, 0.4);
+  background: rgba(244, 63, 94, 0.08);
+}
+.tiny-bits-page .journey-node-success {
+  border-color: rgba(16, 185, 129, 0.45);
+  background: rgba(16, 185, 129, 0.08);
+}
+.tiny-bits-page .cs-card-highlight {
+  border-color: rgba(244, 63, 94, 0.28);
+  background: linear-gradient(180deg, rgba(244, 63, 94, 0.05) 0%, var(--fill) 100%);
+}
+.tiny-bits-page .cs-user-avatar {
+  background: linear-gradient(135deg, #4c725b 0%, #f06e72 100%);
+}
+.tiny-bits-page .cs-pill-badge {
+  background: rgba(244, 63, 94, 0.14);
+  color: #fb7185;
+  border-color: rgba(244, 63, 94, 0.35);
+}
+.tiny-bits-page .cs-quote-banner {
+  background: radial-gradient(circle at 50% 50%, rgba(244, 63, 94, 0.1) 0%, #0d0d10 100%);
+}
+.tiny-bits-page .cs-hero-frame {
+  background: #ffffff;
+  padding: clamp(18px, 3vw, 36px);
+}
+.tiny-bits-page .cs-hero-img {
+  max-width: 760px;
+  margin-inline: auto;
+}
+.tb-portrait-stage {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 28px 20px;
+  background: radial-gradient(circle at 50% 35%, #212a25 0%, #111114 100%);
+  flex: 1;
+}
+.tb-portrait-img {
+  width: min(230px, 100%);
+  height: auto;
+  display: block;
+  border-radius: 22px;
+  border: 3px solid #27272a;
+  box-shadow: 0 20px 45px rgba(0, 0, 0, 0.55);
+}
+
+/* FARAD CONNECT (FTG) Case Study Accent Overrides */
+.farad-page .cs-meta-live,
+.farad-page .sector-rate-tag,
+.farad-page .journey-num,
+.farad-page .step-idx,
+.farad-page .legend-idx {
+  color: #0d9488;
+}
+.farad-page .cs-meta-live {
+  border-color: rgba(45, 212, 191, 0.45);
+  background: rgba(45, 212, 191, 0.1);
+}
+.farad-page .journey-node-success {
+  border-color: rgba(45, 212, 191, 0.45);
+  background: rgba(45, 212, 191, 0.08);
+}
+.farad-page .cs-card-highlight {
+  border-color: rgba(45, 212, 191, 0.35);
+  background: linear-gradient(180deg, rgba(45, 212, 191, 0.06) 0%, var(--fill) 100%);
+}
+.farad-page .cs-user-avatar {
+  background: linear-gradient(135deg, #0b1223 0%, #25889a 100%);
+}
+.farad-page .cs-pill-badge,
+.farad-page .status-active {
+  background: rgba(45, 212, 191, 0.15);
+  color: #2dd4bf;
+  border-color: rgba(45, 212, 191, 0.35);
+}
+.farad-page .dashboard-status {
+  color: #2dd4bf;
+}
+.farad-page .cs-shift-card.claimed {
+  border-color: #2dd4bf;
+  background: #0b1d26;
+}
+.farad-page .cs-claim-btn.is-claimed {
+  background: #2dd4bf;
+  color: #0b1223;
+}
+.farad-page .cs-quote-banner {
+  background: radial-gradient(circle at 50% 50%, rgba(45, 212, 191, 0.1) 0%, #0b1223 100%);
+}
+.farad-page .cs-hero-dark-block {
+  background: radial-gradient(circle at 50% 0%, #10233d 0%, #0b1223 65%, #050811 100%);
+}
+
+/* HEEDS Case Study Accent Overrides */
+.heeds-page .cs-meta-live,
+.heeds-page .sector-rate-tag,
+.heeds-page .journey-num,
+.heeds-page .step-idx,
+.heeds-page .legend-idx {
+  color: #65a30d;
+}
+.heeds-page .cs-meta-live {
+  border-color: rgba(101, 163, 13, 0.45);
+  background: rgba(101, 163, 13, 0.1);
+}
+.heeds-page .journey-node-success {
+  border-color: rgba(101, 163, 13, 0.45);
+  background: rgba(101, 163, 13, 0.08);
+}
+.heeds-page .cs-card-highlight {
+  border-color: rgba(101, 163, 13, 0.35);
+  background: linear-gradient(180deg, rgba(101, 163, 13, 0.06) 0%, var(--fill) 100%);
+}
+.heeds-page .cs-user-avatar {
+  background: linear-gradient(135deg, #65a30d 0%, #0284c7 100%);
+}
+.heeds-page .cs-pill-badge,
+.heeds-page .status-active {
+  background: rgba(132, 204, 22, 0.16);
+  color: #a3e635;
+  border-color: rgba(132, 204, 22, 0.35);
+}
+.heeds-page .dashboard-status {
+  color: #a3e635;
+}
+.heeds-page .cs-shift-card.claimed {
+  border-color: #84cc16;
+  background: #17230c;
+}
+.heeds-page .cs-claim-btn.is-claimed {
+  background: #84cc16;
+  color: #0e1408;
+}
+.heeds-page .cs-quote-banner {
+  background: radial-gradient(circle at 50% 50%, rgba(132, 204, 22, 0.1) 0%, #0d0d10 100%);
+}
+.heeds-page .cs-hero-frame {
+  background: #cde69a;
+}
+
+/* UCOLLABIT Case Study Accent Overrides */
+.ucollabit-page .cs-meta-live,
+.ucollabit-page .sector-rate-tag,
+.ucollabit-page .journey-num,
+.ucollabit-page .step-idx,
+.ucollabit-page .legend-idx {
+  color: #7c3aed;
+}
+.ucollabit-page .cs-meta-live {
+  border-color: rgba(139, 92, 246, 0.45);
+  background: rgba(139, 92, 246, 0.1);
+}
+.ucollabit-page .journey-node-success {
+  border-color: rgba(139, 92, 246, 0.45);
+  background: rgba(139, 92, 246, 0.08);
+}
+.ucollabit-page .cs-card-highlight {
+  border-color: rgba(139, 92, 246, 0.35);
+  background: linear-gradient(180deg, rgba(139, 92, 246, 0.06) 0%, var(--fill) 100%);
+}
+.ucollabit-page .cs-user-avatar {
+  background: linear-gradient(135deg, #7c3aed 0%, #ec4899 100%);
+}
+.ucollabit-page .cs-pill-badge,
+.ucollabit-page .status-active {
+  background: rgba(167, 139, 250, 0.16);
+  color: #c4b5fd;
+  border-color: rgba(167, 139, 250, 0.35);
+}
+.ucollabit-page .dashboard-status {
+  color: #c4b5fd;
+}
+.ucollabit-page .cs-shift-card.claimed {
+  border-color: #8b5cf6;
+  background: #1b112c;
+}
+.ucollabit-page .cs-claim-btn.is-claimed {
+  background: #8b5cf6;
+  color: #ffffff;
+}
+.ucollabit-page .cs-quote-banner {
+  background: radial-gradient(circle at 50% 50%, rgba(139, 92, 246, 0.14) 0%, #0d0d10 100%);
+}
+.uc-portrait-stage {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 28px 20px;
+  background: radial-gradient(circle at 50% 35%, #271a3e 0%, #111114 100%);
+  flex: 1;
+}
+
+/* =========================================================================
+   EDITORIAL CASE STUDY SECTIONS (Reference UI Architecture)
+   ========================================================================= */
+
+.flexshft-page {
+  --ed-accent: #10b981;
+}
+.hotcoin-page {
+  --ed-accent: #dc2626;
+}
+.tiny-bits-page {
+  --ed-accent: #f43f5e;
+}
+.farad-page {
+  --ed-accent: #0d9488;
+}
+.heeds-page {
+  --ed-accent: #65a30d;
+}
+.ucollabit-page {
+  --ed-accent: #7c3aed;
+}
+
+.ed-block {
+  margin-bottom: clamp(72px, 9vw, 120px);
+}
+
+.ed-kicker-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid var(--line);
+  margin-bottom: clamp(28px, 4vw, 44px);
+  font:
+    400 11px/1 "PP Neue Montreal Mono",
+    monospace;
+  letter-spacing: 0.04em;
+  color: var(--muted);
+}
+
+.ed-dot {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--ed-accent);
+  flex-shrink: 0;
+}
+
+.ed-num {
+  color: var(--ed-accent);
+  font-weight: 500;
+}
+
+.ed-display {
+  font-family: "Oracle", sans-serif;
+  font-size: clamp(28px, 3.8vw, 48px);
+  font-weight: 500;
+  line-height: 1.1;
+  letter-spacing: -0.03em;
+  color: var(--ink);
+  max-width: 780px;
+  margin: 0 0 clamp(28px, 4vw, 42px);
+}
+
+.ed-lead {
+  font-size: clamp(18px, 2vw, 25px);
+  font-weight: 400;
+  line-height: 1.42;
+  letter-spacing: -0.015em;
+  color: var(--ink);
+  max-width: 880px;
+  margin: 0 0 clamp(28px, 4vw, 44px);
+}
+
+.ed-accent-text {
+  color: var(--ed-accent);
+}
+
+.ed-offset-wrap {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 32px;
+  margin-bottom: clamp(36px, 5vw, 60px);
+}
+
+.ed-offset-body {
+  grid-column: 2;
+  font-size: 13.5px;
+  line-height: 1.65;
+  color: var(--muted);
+  margin: 0;
+}
+
+.ed-pillars-list {
+  border-top: 1px solid var(--line);
+}
+
+.ed-pillar-row {
+  display: grid;
+  grid-template-columns: 56px 1fr 1.35fr auto;
+  gap: 24px;
+  align-items: baseline;
+  padding: 22px 4px;
+  border-bottom: 1px solid var(--line);
+  transition: background 0.2s ease, padding 0.2s ease;
+}
+
+.ed-pillar-row:hover {
+  background: var(--fill);
+  padding-inline: 12px;
+}
+
+.ed-pillar-idx {
+  font:
+    500 11px/1 "PP Neue Montreal Mono",
+    monospace;
+  color: var(--ed-accent);
+}
+
+.ed-pillar-title {
+  font-size: 16px;
+  font-weight: 500;
+  color: var(--ink);
+  margin: 0;
+}
+
+.ed-pillar-desc {
+  font-size: 13px;
+  line-height: 1.55;
+  color: var(--muted);
+  margin: 0;
+}
+
+.ed-pillar-tag {
+  font:
+    400 10px/1 "PP Neue Montreal Mono",
+    monospace;
+  color: var(--muted);
+  letter-spacing: 0.04em;
+  white-space: nowrap;
+}
+
+.ed-credits-grid {
+  display: grid;
+  grid-template-columns: 0.9fr 1.25fr;
+  gap: 48px;
+  align-items: start;
+}
+
+.ed-credits-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font:
+    400 11px/1.6 "PP Neue Montreal Mono",
+    monospace;
+  color: var(--muted);
+}
+
+.ed-credits-meta strong {
+  color: var(--ink);
+  font-weight: 500;
+}
+
+.ed-credits-rows {
+  display: flex;
+  flex-direction: column;
+}
+
+.ed-credit-row {
+  display: grid;
+  grid-template-columns: 36px 1fr 1fr;
+  gap: 16px;
+  align-items: baseline;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--line);
+  font-size: 12.5px;
+}
+
+.ed-credit-row:last-child {
+  border-bottom: 0;
+}
+
+.ed-credit-num {
+  font:
+    400 10px/1 "PP Neue Montreal Mono",
+    monospace;
+  color: var(--ed-accent);
+}
+
+.ed-credit-role {
+  color: var(--muted);
+}
+
+.ed-credit-val {
+  color: var(--ink);
+  font-weight: 500;
+  text-align: right;
+}
+
+@media (max-width: 768px) {
+  .ed-offset-wrap,
+  .ed-credits-grid {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+  .ed-offset-body {
+    grid-column: 1;
+  }
+  .ed-pillar-row {
+    grid-template-columns: 36px 1fr;
+    gap: 10px 14px;
+  }
+  .ed-pillar-desc,
+  .ed-pillar-tag {
+    grid-column: 2;
+  }
+  .ed-credit-row {
+    grid-template-columns: 30px 1fr;
+  }
+  .ed-credit-val {
+    grid-column: 2;
+    text-align: left;
+  }
+}
+
+/* =========================================================================
+   RESPONSIVE DESIGN & MOBILE OPTIMIZATIONS
+   ========================================================================= */
+
+@media (max-width: 960px) {
+  .cs-editorial-columns {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+  .journey-arrow {
+    display: none;
+  }
+  .cs-dossier-duo {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+  .cs-mockup-wrapper {
+    grid-template-columns: 1fr;
+  }
+  .cs-showcase-grid-notes {
+    grid-template-columns: 1fr;
+  }
+  .cs-chat-grid {
+    grid-template-columns: 1fr;
+    gap: 28px;
+  }
+  .cs-brand-grid-duo {
+    grid-template-columns: 1fr;
+    gap: 18px;
+  }
+  .cs-quote-banner {
+    padding: 40px 24px;
+  }
+}
+
+@media (max-width: 768px) {
+  /* Header & Navigation Mobile */
+  .desktop-nav {
+    display: none !important;
+  }
+  .mobile-only {
+    display: grid !important;
+  }
+  .header-bar {
+    height: 60px;
+    padding: 10px 14px;
+    grid-template-columns: 1fr auto;
+    gap: 8px;
+  }
+  .brand-crumb {
+    font-size: 11px;
+    max-width: 85px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .brand-c,
+  .brand-o {
+    height: 30px;
+  }
+  .brand-c {
+    width: 30px;
+  }
+  .brand-o {
+    width: 42px;
+  }
+  .header-actions {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+  }
+  .theme-toggle {
+    height: 34px;
+    border-radius: 8px;
+  }
+  .theme-toggle button {
+    width: 28px;
+    height: 28px;
+  }
+  .icon-button {
+    width: 34px;
+    height: 34px;
+    border-radius: 8px;
+  }
+  .menu-button {
+    width: 34px;
+    height: 34px;
+    display: grid !important;
+    place-content: center;
+    gap: 4px;
+    border: 1px solid var(--line);
+    background: var(--chrome);
+    backdrop-filter: blur(16px);
+    border-radius: 8px;
+    cursor: pointer;
+    color: var(--ink);
+    padding: 0;
+  }
+  .menu-button span {
+    display: block;
+    width: 16px;
+    height: 1.5px;
+    background: currentColor;
+    border-radius: 1px;
+  }
+
+  /* Mobile Container & Spacing */
+  .page-container {
+    width: calc(100% - 32px);
+  }
+  .about-page,
+  .contact-page,
+  .lab-page,
+  .flexshft-page {
+    padding-top: 72px;
+    padding-bottom: 72px;
+  }
+
+  /* Homepage 3D Wheel Mobile */
+  .proof-card,
+  .die-card {
+    --y: calc(var(--distance) * 37vw);
+  }
+  .proof-card {
+    top: 30%;
+    left: 50%;
+    width: min(58vw, 260px);
+    transform: translate(calc(-50% + var(--y)), -50%) rotate(calc(var(--distance) * 6deg))
+      rotate(var(--lean)) scale(calc(var(--scale) - var(--focus) * 0.12));
+  }
+  .die-card {
+    top: 72%;
+    right: auto;
+    left: 50%;
+    width: min(28vw, 132px);
+    transform: translate(calc(-50% - var(--y)), -50%) rotate(calc(var(--distance) * -7deg))
+      rotate(var(--lean)) scale(calc(var(--scale) - var(--focus) * 0.12));
+  }
+  .project-center {
+    top: 51.5%;
+    width: 86vw;
+  }
+  .project-center h1 {
+    font-size: clamp(24px, 8vw, 34px);
+    margin-top: 8px;
+  }
+  .chips {
+    margin-top: 10px;
+  }
+  .view-button {
+    margin-top: 15px;
+    padding: 8px 12px 8px 14px;
+  }
+  .turn-hint {
+    bottom: 10px;
+  }
+
+  /* About Page — Hero */
+  .clone-hero-header {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+  .clone-hero-title {
+    font-size: clamp(2.2rem, 8.5vw, 3.4rem);
+    line-height: 1.04;
+  }
+  .clone-hero-statement {
+    font-size: 0.95rem;
+    line-height: 1.55;
+    max-width: 100%;
+  }
+  .clone-divider-line {
+    margin: 28px 0 34px;
+  }
+  .clone-hero-split {
+    grid-template-columns: 1fr;
+    gap: 30px;
+  }
+  .clone-portrait-frame {
+    max-width: 320px;
+    margin: 0 auto;
+  }
+  .clone-portrait-captions {
+    max-width: 320px;
+    margin-inline: auto;
+    font-size: 9.5px;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  .clone-lead-headline {
+    font-size: clamp(1.35rem, 5.2vw, 1.85rem);
+    line-height: 1.32;
+    margin-bottom: 20px;
+  }
+  .clone-narrative-paragraphs {
+    font-size: 0.94rem;
+    line-height: 1.65;
+    gap: 14px;
+  }
+  .clone-hero-cta-row {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 10px;
+    margin-top: 28px;
+  }
+  .clone-hero-cta-row .btn-editorial {
+    width: 100%;
+    justify-content: center;
+    padding: 12px 20px;
+  }
+
+  /* About Page — Process Section */
+  .clone-process-section {
+    margin-top: clamp(60px, 8vw, 90px);
+  }
+  .clone-top-indicator-bar {
+    font-size: 9.5px;
+    padding-bottom: 10px;
+  }
+  .clone-process-layout {
+    grid-template-columns: 1fr;
+    gap: 28px;
+  }
+  .clone-process-left {
+    position: static;
+  }
+  .clone-process-title {
+    font-size: clamp(2.2rem, 8vw, 3.2rem);
+    line-height: 1.02;
+    margin-bottom: 14px;
+  }
+  .clone-process-blurb {
+    font-size: 0.92rem;
+    line-height: 1.55;
+    margin-bottom: 18px;
+  }
+  .clone-process-accent-card {
+    position: static;
+    max-width: 100%;
+    margin-bottom: 20px;
+  }
+  .clone-process-row {
+    grid-template-columns: 46px 1fr;
+    gap: 14px;
+    padding: 22px 0;
+  }
+  .clone-process-row.is-active,
+  .clone-process-row:hover {
+    padding-left: 10px;
+    padding-right: 10px;
+  }
+  .stage-num-col {
+    font-size: clamp(1.8rem, 6vw, 2.4rem);
+  }
+  .stage-title-row {
+    gap: 8px;
+    margin-bottom: 8px;
+  }
+  .stage-title {
+    font-size: 1.15rem;
+  }
+  .stage-pill-tag {
+    font-size: 9px;
+    padding: 3px 8px;
+  }
+  .stage-desc {
+    font-size: 0.9rem;
+    line-height: 1.55;
+    margin-bottom: 12px;
+  }
+  .stage-activities-row {
+    gap: 6px;
+  }
+  .stage-act-list {
+    gap: 6px;
+  }
+  .stage-act-item {
+    font-size: 9px;
+    padding: 3px 7px;
+  }
+
+  /* About Page — Value Section */
+  .clone-value-section {
+    margin-top: clamp(60px, 8vw, 90px);
+  }
+  .clone-value-header {
+    gap: 12px;
+    margin-bottom: 24px;
+    padding-bottom: 18px;
+  }
+  .clone-value-title {
+    font-size: clamp(1.8rem, 6.5vw, 2.4rem);
+  }
+  .value-subnote {
+    font-size: 0.92rem;
+  }
+  .clone-value-grid {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+  .clone-value-card {
+    padding: 24px 20px;
+  }
+  .value-card-title {
+    font-size: 1.18rem;
+  }
+  .value-card-desc {
+    font-size: 0.92rem;
+    line-height: 1.6;
+  }
+
+  /* About Page — Capabilities Section */
+  .clone-capabilities-section {
+    margin-top: clamp(60px, 8vw, 90px);
+  }
+  .capabilities-editorial-title {
+    font-size: clamp(1.8rem, 6.5vw, 2.4rem);
+  }
+  .capabilities-editorial-sub {
+    font-size: 0.92rem;
+  }
+  .cap-big-row {
+    padding: 18px 6px;
+  }
+  .cap-text {
+    font-size: clamp(1.25rem, 5.2vw, 1.95rem);
+    line-height: 1.18;
+    word-break: break-word;
+  }
+  .cap-hover-arrow {
+    display: none;
+  }
+
+  /* About Page — Toolkit Section */
+  .clone-toolkit-section,
+  .clone-journey-section {
+    margin-top: clamp(60px, 8vw, 90px);
+  }
+  .toolkit-editorial-title,
+  .journey-editorial-title {
+    font-size: clamp(1.7rem, 6vw, 2.2rem);
+  }
+  .clone-toolkit-grid {
+    grid-template-columns: 1fr;
+    gap: 18px;
+  }
+  .toolkit-card-col {
+    padding: 22px 18px;
+  }
+  .toolkit-tools-list {
+    grid-template-columns: 1fr;
+    gap: 8px;
+  }
+  .toolkit-tool-item {
+    padding: 10px 14px;
+    font-size: 10.5px;
+  }
+  .skill-badge {
+    font-size: 10px;
+    padding: 6px 11px;
+  }
+
+  /* About Page — Journey Section */
+  .clone-journey-row {
+    grid-template-columns: 1fr;
+    gap: 8px;
+    padding: 20px 0;
+  }
+  .journey-role-name {
+    font-size: 1.1rem;
+    margin-bottom: 4px;
+  }
+  .journey-period-tag {
+    font-size: 9.5px;
+    margin-bottom: 6px;
+  }
+  .journey-focus-title {
+    font-size: 1.05rem;
+    margin-bottom: 6px;
+  }
+  .journey-desc-text {
+    font-size: 0.92rem;
+    line-height: 1.6;
+  }
+
+  /* About Page — Dark CTA Section */
+  .clone-dark-cta-section {
+    margin-top: clamp(60px, 8vw, 90px);
+    margin-bottom: 20px;
+  }
+  .clone-dark-cta-card {
+    padding: 38px 20px;
+    border-radius: 14px;
+  }
+  .dark-cta-title {
+    font-size: clamp(1.65rem, 6vw, 2.3rem);
+    line-height: 1.16;
+    margin-bottom: 14px;
+  }
+  .dark-cta-desc {
+    font-size: 0.94rem;
+    line-height: 1.55;
+    margin-bottom: 24px;
+  }
+  .dark-cta-buttons {
+    flex-direction: column;
+    width: 100%;
+    gap: 10px;
+  }
+  .dark-cta-buttons .btn-editorial {
+    width: 100%;
+    justify-content: center;
+    padding: 13px 20px;
+  }
+
+  /* Contact Page Responsive */
+  .contact-hero-heading {
+    font-size: clamp(2rem, 7vw, 2.8rem);
+    line-height: 1.12;
+    margin-bottom: 14px;
+  }
+  .contact-hero-desc {
+    font-size: 0.95rem;
+    line-height: 1.55;
+    margin-bottom: 12px;
+  }
+  .contact-hero-subnote {
+    font-size: 10px;
+  }
+  .contact-main-section {
+    margin-top: 32px;
+  }
+  .contact-editorial-layout {
+    grid-template-columns: 1fr;
+    gap: 28px;
+  }
+  .contact-sidebar .contact-card-box {
+    padding: 22px 18px;
+    gap: 20px;
+  }
+  .direct-email-link {
+    font-size: 1.1rem;
+  }
+  .social-row-link {
+    padding: 10px 12px;
+    font-size: 11px;
+  }
+  .contact-form-container {
+    padding: 22px 18px;
+  }
+  .form-head-meta {
+    font-size: 9px;
+    padding-bottom: 12px;
+    margin-bottom: 20px;
+  }
+  .project-type-selector {
+    gap: 6px;
+  }
+  .type-pill {
+    font-size: 10.5px;
+    padding: 7px 12px;
+  }
+  .form-foot-actions {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 14px;
+    margin-top: 10px;
+    padding-top: 18px;
+  }
+  .form-direct-note {
+    font-size: 9.5px;
+    line-height: 1.45;
+  }
+  .btn-submit {
+    width: 100%;
+    justify-content: center;
+    padding: 14px 20px;
+    font-size: 12.5px;
+  }
+  .contact-closing-box {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+    padding: 18px 16px;
+    margin-top: 36px;
+  }
+
+  /* Works / Lab Page Responsive */
+  .lab-intro {
+    padding: 40px 0 50px;
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+  .lab-intro h1,
+  .lab-intro > p:last-child {
+    grid-column: 1;
+  }
+  .lab-intro h1 {
+    font-size: clamp(34px, 11vw, 56px);
+  }
+  .lab-grid {
+    grid-template-columns: 1fr;
+    gap: 32px;
+  }
+  .lab-list .experiment {
+    grid-template-columns: 80px 1fr;
+    gap: 14px;
+  }
+  .lab-list .experiment-meta {
+    padding-inline: 10px;
+  }
+  .lab-wheel {
+    height: 60vh;
+    padding-inline: 12vw;
+    gap: 8vw;
+  }
+  .lab-wheel .experiment {
+    width: 76vw;
+  }
+}
+
+@media (max-width: 480px) {
+  .page-container {
+    width: calc(100% - 24px);
+  }
+  .header-bar {
+    padding: 10px 12px;
+  }
+  .brand-crumb {
+    display: none;
+  }
+  .clone-portrait-frame {
+    max-width: 280px;
+  }
+  .clone-portrait-captions {
+    max-width: 280px;
+  }
+  .clone-process-row {
+    grid-template-columns: 38px 1fr;
+    gap: 12px;
+  }
+  .stage-num-col {
+    font-size: 1.8rem;
+  }
+  .stage-title {
+    font-size: 1.05rem;
+  }
+  .modal {
+    padding: 14px;
+  }
+}
+
+@media (hover: none) or (pointer: coarse) {
+  .custom-cursor {
+    display: none !important;
+  }
+}
+
+@media (hover: hover) and (pointer: fine) {
+  html,
+  body,
+  a,
+  button,
+  input,
+  .wheel-stage,
+  .wheel-stage:active {
+    cursor: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* ==========================================================================
+   ABOUT PAGE — EDITORIAL KINETIC REDESIGN (jj-about-page)
+   ========================================================================== */
+
+.jj-about-page {
+  padding-top: clamp(5.5rem, 9vw, 8.5rem);
+  padding-bottom: clamp(4rem, 7vw, 6.5rem);
+  color: var(--ink, #111111);
+}
+
+.jj-divider {
+  width: 100%;
+  height: 1px;
+  background: var(--line, rgba(17, 17, 17, 0.12));
+  margin-bottom: clamp(2.25rem, 4vw, 3.5rem);
+}
+
+.jj-kicker {
+  display: inline-block;
+  font-family: var(--font-mono, ui-monospace, SFMono-Regular, Menlo, monospace);
+  font-size: 0.72rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--ink-muted, rgba(17, 17, 17, 0.56));
+}
+
+.jj-kicker--light {
+  color: rgba(255, 255, 255, 0.65);
+}
+
+/* 01. Hero */
+.jj-hero {
+  margin-bottom: clamp(3rem, 6vw, 5rem);
+}
+
+.jj-hero-meta-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: clamp(1.75rem, 3vw, 2.75rem);
+}
+
+.jj-status-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.38rem 0.85rem;
+  border-radius: 999px;
+  border: 1px solid var(--line, rgba(17, 17, 17, 0.14));
+  font-family: var(--font-mono, ui-monospace, SFMono-Regular, Menlo, monospace);
+  font-size: 0.7rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.jj-status-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #16a34a;
+  box-shadow: 0 0 0 3px rgba(22, 163, 74, 0.18);
+}
+
+.jj-hero-headline {
+  font-size: clamp(2.35rem, 5.4vw, 4.75rem);
+  line-height: 1.04;
+  letter-spacing: -0.035em;
+  font-weight: 500;
+  max-width: 18ch;
+  margin: 0 0 clamp(2.25rem, 4vw, 3.5rem);
+}
+
+.jj-headline-muted {
+  color: var(--ink-muted, rgba(17, 17, 17, 0.45));
+}
+
+.jj-hero-subgrid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+  gap: clamp(1.5rem, 4vw, 4rem);
+  align-items: end;
+}
+
+.jj-hero-facts {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.25rem;
+}
+
+.jj-fact-item {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+}
+
+.jj-fact-label {
+  font-family: var(--font-mono, ui-monospace, SFMono-Regular, Menlo, monospace);
+  font-size: 0.68rem;
+  letter-spacing: 0.12em;
+  color: var(--ink-muted, rgba(17, 17, 17, 0.52));
+}
+
+.jj-fact-value {
+  font-size: 0.95rem;
+  font-weight: 500;
+}
+
+.jj-hero-intro {
+  margin: 0;
+  font-size: clamp(1rem, 1.25vw, 1.15rem);
+  line-height: 1.6;
+  color: var(--ink-soft, rgba(17, 17, 17, 0.78));
+}
+
+/* 02. Story & Sticky Portrait */
+.jj-story {
+  margin-bottom: clamp(3.5rem, 7vw, 6rem);
+}
+
+.jj-story-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+  gap: clamp(2rem, 5vw, 5rem);
+  align-items: start;
+}
+
+.jj-portrait-col {
+  position: sticky;
+  top: 6rem;
+}
+
+.jj-portrait-frame {
+  overflow: hidden;
+  border-radius: 16px;
+  background: #eceae4;
+  aspect-ratio: 4 / 5;
+}
+
+.jj-portrait-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  filter: grayscale(100%) contrast(1.04);
+  transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1), filter 0.6s ease;
+}
+
+.jj-portrait-frame:hover .jj-portrait-img {
+  transform: scale(1.03);
+  filter: grayscale(0%) contrast(1.02);
+}
+
+.jj-portrait-meta {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 0.85rem;
+  font-family: var(--font-mono, ui-monospace, SFMono-Regular, Menlo, monospace);
+  font-size: 0.7rem;
+  letter-spacing: 0.1em;
+  color: var(--ink-muted, rgba(17, 17, 17, 0.55));
+}
+
+.jj-bio-lead {
+  font-size: clamp(1.5rem, 2.6vw, 2.35rem);
+  line-height: 1.22;
+  letter-spacing: -0.025em;
+  font-weight: 500;
+  margin: 0 0 1.75rem;
+}
+
+.jj-bio-body {
+  display: flex;
+  flex-direction: column;
+  gap: 1.15rem;
+  font-size: 1.05rem;
+  line-height: 1.7;
+  color: var(--ink-soft, rgba(17, 17, 17, 0.78));
+  margin-bottom: 2.25rem;
+}
+
+.jj-bio-body p {
+  margin: 0;
+}
+
+.jj-bio-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.85rem;
+}
+
+/* Shared Section Head */
+.jj-section-head {
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+  margin-bottom: clamp(2rem, 3.5vw, 3rem);
+}
+
+.jj-section-title {
+  font-size: clamp(1.85rem, 3.4vw, 3rem);
+  line-height: 1.1;
+  letter-spacing: -0.03em;
+  font-weight: 500;
+  margin: 0;
+}
+
+/* 03. Experience */
+.jj-experience {
+  margin-bottom: clamp(3.5rem, 7vw, 6rem);
+}
+
+.jj-exp-list {
+  display: flex;
+  flex-direction: column;
+}
+
+.jj-exp-row {
+  display: grid;
+  grid-template-columns: 160px minmax(0, 1fr) minmax(0, 1.35fr);
+  gap: 1.5rem;
+  padding: 1.65rem 0;
+  border-top: 1px solid var(--line, rgba(17, 17, 17, 0.1));
+  transition: background-color 0.25s ease, padding-inline 0.25s ease;
+}
+
+.jj-exp-row:last-child {
+  border-bottom: 1px solid var(--line, rgba(17, 17, 17, 0.1));
+}
+
+.jj-exp-row:hover {
+  background: rgba(17, 17, 17, 0.025);
+  padding-inline: 0.75rem;
+}
+
+.jj-exp-period {
+  font-family: var(--font-mono, ui-monospace, SFMono-Regular, Menlo, monospace);
+  font-size: 0.78rem;
+  color: var(--ink-muted, rgba(17, 17, 17, 0.56));
+  padding-top: 0.2rem;
+}
+
+.jj-exp-role {
+  margin: 0 0 0.25rem;
+  font-size: 1.15rem;
+  font-weight: 500;
+}
+
+.jj-exp-focus {
+  font-size: 0.88rem;
+  color: var(--ink-muted, rgba(17, 17, 17, 0.6));
+}
+
+.jj-exp-summary {
+  margin: 0;
+  font-size: 0.96rem;
+  line-height: 1.6;
+  color: var(--ink-soft, rgba(17, 17, 17, 0.78));
+}
+
+/* 04. Process */
+.jj-process {
+  margin-bottom: clamp(3.5rem, 7vw, 6rem);
+}
+
+.jj-process-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+  gap: clamp(2rem, 5vw, 4.5rem);
+  align-items: start;
+}
+
+.jj-process-aside {
+  position: sticky;
+  top: 6rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.jj-process-blurb {
+  margin: 0;
+  font-size: 1rem;
+  line-height: 1.6;
+  color: var(--ink-soft, rgba(17, 17, 17, 0.76));
+}
+
+.jj-process-preview-card {
+  margin-top: 0.75rem;
+  border-radius: 14px;
+  overflow: hidden;
+  border: 1px solid var(--line, rgba(17, 17, 17, 0.12));
+  background: #f5f4f0;
+}
+
+.jj-process-preview-img {
+  width: 100%;
+  height: 190px;
+  object-fit: cover;
+  display: block;
+}
+
+.jj-process-preview-caption {
+  display: block;
+  padding: 0.65rem 0.9rem;
+  font-family: var(--font-mono, ui-monospace, SFMono-Regular, Menlo, monospace);
+  font-size: 0.68rem;
+  letter-spacing: 0.1em;
+  color: var(--ink-muted, rgba(17, 17, 17, 0.6));
+}
+
+.jj-process-list {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.jj-process-item {
+  padding: 1.4rem 1.5rem;
+  border-radius: 14px;
+  border: 1px solid var(--line, rgba(17, 17, 17, 0.1));
+  background: transparent;
+  cursor: pointer;
+  transition: border-color 0.25s ease, background-color 0.25s ease, transform 0.25s ease;
+}
+
+.jj-process-item:hover,
+.jj-process-item.is-active {
+  border-color: var(--ink, #111111);
+  background: rgba(17, 17, 17, 0.025);
+  transform: translateY(-2px);
+}
+
+.jj-process-item-top {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+  margin-bottom: 0.65rem;
+}
+
+.jj-process-num {
+  font-family: var(--font-mono, ui-monospace, SFMono-Regular, Menlo, monospace);
+  font-size: 0.78rem;
+  color: var(--ink-muted, rgba(17, 17, 17, 0.55));
+}
+
+.jj-process-name {
+  margin: 0;
+  font-size: 1.15rem;
+  font-weight: 500;
+}
+
+.jj-process-tag {
+  margin-left: auto;
+  font-family: var(--font-mono, ui-monospace, SFMono-Regular, Menlo, monospace);
+  font-size: 0.7rem;
+  padding: 0.25rem 0.6rem;
+  border-radius: 999px;
+  border: 1px solid var(--line, rgba(17, 17, 17, 0.14));
+}
+
+.jj-process-desc {
+  margin: 0 0 0.9rem;
+  font-size: 0.95rem;
+  line-height: 1.55;
+  color: var(--ink-soft, rgba(17, 17, 17, 0.78));
+}
+
+.jj-process-activities {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+}
+
+.jj-process-act-pill {
+  font-size: 0.78rem;
+  padding: 0.25rem 0.65rem;
+  border-radius: 999px;
+  background: rgba(17, 17, 17, 0.05);
+  color: var(--ink-soft, rgba(17, 17, 17, 0.8));
+}
+
+/* 05. Principles & Capabilities */
+.jj-principles {
+  margin-bottom: clamp(3.5rem, 7vw, 6rem);
+}
+
+.jj-principles-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1.25rem;
+}
+
+.jj-principle-card {
+  padding: 1.5rem;
+  border-radius: 14px;
+  border: 1px solid var(--line, rgba(17, 17, 17, 0.12));
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+  transition: transform 0.25s ease, border-color 0.25s ease;
+}
+
+.jj-principle-card:hover {
+  transform: translateY(-3px);
+  border-color: var(--ink, #111111);
+}
+
+.jj-principle-num {
+  font-family: var(--font-mono, ui-monospace, SFMono-Regular, Menlo, monospace);
+  font-size: 0.75rem;
+  color: var(--ink-muted, rgba(17, 17, 17, 0.5));
+}
+
+.jj-principle-title {
+  margin: 0;
+  font-size: 1.1rem;
+  font-weight: 500;
+}
+
+.jj-principle-desc {
+  margin: 0;
+  font-size: 0.92rem;
+  line-height: 1.55;
+  color: var(--ink-soft, rgba(17, 17, 17, 0.76));
+}
+
+.jj-capabilities {
+  margin-bottom: clamp(3.5rem, 7vw, 6rem);
+}
+
+.jj-cap-stack {
+  margin-bottom: clamp(2.5rem, 5vw, 4rem);
+}
+
+.jj-cap-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1.15rem 0;
+  border-top: 1px solid var(--line, rgba(17, 17, 17, 0.1));
+  font-size: clamp(1.35rem, 2.8vw, 2.25rem);
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  transition: padding-inline 0.25s ease, color 0.25s ease;
+}
+
+.jj-cap-row:last-child {
+  border-bottom: 1px solid var(--line, rgba(17, 17, 17, 0.1));
+}
+
+.jj-cap-row:hover {
+  padding-inline: 0.75rem;
+}
+
+.jj-cap-arrow {
+  font-size: 1.25rem;
+  opacity: 0.35;
+  transition: transform 0.25s ease, opacity 0.25s ease;
+}
+
+.jj-cap-row:hover .jj-cap-arrow {
+  opacity: 1;
+  transform: translate(3px, -3px);
+}
+
+.jj-toolkit-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.5rem;
+}
+
+.jj-toolkit-box {
+  padding: 1.5rem;
+  border-radius: 14px;
+  border: 1px solid var(--line, rgba(17, 17, 17, 0.12));
+}
+
+.jj-toolkit-label {
+  margin: 0 0 1rem;
+  font-family: var(--font-mono, ui-monospace, SFMono-Regular, Menlo, monospace);
+  font-size: 0.72rem;
+  letter-spacing: 0.12em;
+  color: var(--ink-muted, rgba(17, 17, 17, 0.56));
+}
+
+.jj-toolkit-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.jj-tool-pill {
+  font-size: 0.85rem;
+  padding: 0.4rem 0.8rem;
+  border-radius: 999px;
+  border: 1px solid var(--line, rgba(17, 17, 17, 0.16));
+}
+
+.jj-tool-pill--subtle {
+  background: rgba(17, 17, 17, 0.04);
+  border-color: transparent;
+}
+
+/* 06. CTA */
+.jj-cta-card {
+  padding: clamp(2.25rem, 5vw, 4rem);
+  border-radius: 20px;
+  background: #111111;
+  color: #ffffff;
+  display: flex;
+  flex-direction: column;
+  gap: 1.15rem;
+}
+
+.jj-cta-title {
+  margin: 0;
+  font-size: clamp(1.85rem, 3.6vw, 3.1rem);
+  line-height: 1.1;
+  letter-spacing: -0.03em;
+  font-weight: 500;
+}
+
+.jj-cta-desc {
+  margin: 0;
+  max-width: 52ch;
+  font-size: 1.02rem;
+  line-height: 1.6;
+  color: rgba(255, 255, 255, 0.76);
+}
+
+.jj-cta-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.85rem;
+  margin-top: 0.5rem;
+}
+
+/* Responsive */
+@media (max-width: 960px) {
+  .jj-hero-subgrid,
+  .jj-story-grid,
+  .jj-process-grid,
+  .jj-toolkit-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .jj-portrait-col,
+  .jj-process-aside {
+    position: static;
+  }
+
+  .jj-exp-row {
+    grid-template-columns: 1fr;
+    gap: 0.5rem;
+  }
+
+  .jj-principles-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 600px) {
+  .jj-hero-facts,
+  .jj-principles-grid {
+    grid-template-columns: 1fr;
+  }
+}
