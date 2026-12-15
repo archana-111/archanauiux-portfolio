@@ -5300,12 +5300,17 @@
 .jj-contact-page {
   display: flex;
   align-items: center;
-  min-height: 100vh;
+  min-height: calc(100vh - 80px);
+  padding-top: clamp(4rem, 8vw, 6.5rem);
+  padding-bottom: clamp(4rem, 8vw, 6.5rem);
 }
 
 .jj-contact-wrap {
   width: 100%;
-  padding-block: clamp(4rem, 8vw, 6rem);
+  max-width: 1120px;
+  margin-inline: auto;
+  padding-inline: clamp(1.5rem, 5vw, 4rem);
+  padding-block: clamp(2rem, 5vw, 4rem);
 }
 
 .jj-contact-heading {
