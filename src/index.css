@@ -5295,3 +5295,99 @@
   border-color: rgba(255, 255, 255, 0.35);
   outline: none;
 }
+
+/* Minimal Swiss Contact Page (jj-contact-page) */
+.jj-contact-page {
+  display: flex;
+  align-items: center;
+  min-height: 100vh;
+}
+
+.jj-contact-wrap {
+  width: 100%;
+  padding-block: clamp(4rem, 8vw, 6rem);
+}
+
+.jj-contact-heading {
+  margin: 0 0 1.25rem;
+  font-size: clamp(3rem, 9vw, 6.75rem);
+  line-height: 0.96;
+  letter-spacing: -0.03em;
+  font-weight: 600;
+  color: #ffffff;
+}
+
+.jj-contact-email-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: clamp(3.5rem, 7vw, 5.5rem);
+}
+
+.jj-contact-email {
+  font-size: clamp(1.35rem, 3.2vw, 2.5rem);
+  font-weight: 400;
+  color: #ffffff;
+  text-decoration: underline;
+  text-underline-offset: 6px;
+  text-decoration-thickness: 2px;
+  transition: opacity 0.2s ease;
+}
+
+.jj-contact-email:hover {
+  opacity: 0.72;
+}
+
+.jj-contact-copy {
+  padding: 0.35rem 0.85rem;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  background: transparent;
+  color: rgba(255, 255, 255, 0.75);
+  font-size: 0.78rem;
+  cursor: pointer;
+  transition: border-color 0.2s ease, color 0.2s ease;
+}
+
+.jj-contact-copy:hover {
+  border-color: #ffffff;
+  color: #ffffff;
+}
+
+.jj-contact-social-label {
+  margin: 0 0 1.25rem;
+  font-size: 1rem;
+  font-weight: 600;
+  color: #ffffff;
+}
+
+.jj-contact-social-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 180px));
+  gap: 1rem 2rem;
+}
+
+.jj-contact-social-grid a,
+.jj-contact-nav-link {
+  color: rgba(255, 255, 255, 0.72);
+  text-decoration: none;
+  font-size: 0.95rem;
+  text-align: left;
+  background: none;
+  border: none;
+  padding: 0;
+  cursor: pointer;
+  transition: color 0.2s ease;
+}
+
+.jj-contact-social-grid a:hover,
+.jj-contact-nav-link:hover {
+  color: #ffffff;
+}
+
+@media (max-width: 600px) {
+  .jj-contact-social-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
