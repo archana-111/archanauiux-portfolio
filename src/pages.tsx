@@ -495,302 +495,58 @@ export function ContactPage({
 }: {
   onNavigate?: (route: string) => void;
 } = {}) {
-  const [name, setName] = useState("");
-  const [email, setEmail] = useState("");
-  const [projectType, setProjectType] = useState("Product Design (UI/UX)");
-  const [message, setMessage] = useState("");
-  const [copyFeedback, setCopyFeedback] = useState(false);
-  const [formStatus, setFormStatus] = useState<"idle" | "submitting" | "success" | "error">("idle");
-  const [errorMessage, setErrorMessage] = useState("");
+  const [copied, setCopied] = useState(false);
 
   const copyEmail = () => {
     navigator.clipboard?.writeText("archanashaju89@gmail.com").then(
       () => {
-        setCopyFeedback(true);
-        setTimeout(() => setCopyFeedback(false), 2400);
+        setCopied(true);
+        setTimeout(() => setCopied(false), 2000);
       },
-      () => {
-        setCopyFeedback(true);
-        setTimeout(() => setCopyFeedback(false), 2400);
-      }
+      () => {}
     );
   };
 
-  const handleSubmit = (event: React.FormEvent) => {
-    event.preventDefault();
-    setErrorMessage("");
-
-    // Form validations
-    if (!name.trim()) {
-      setErrorMessage("Please enter your name.");
-      return;
-    }
-    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-    if (!emailRegex.test(email.trim())) {
-      setErrorMessage("Please enter a valid email address.");
-      return;
-    }
-    if (!message.trim()) {
-      setErrorMessage("Please write a message before sending.");
-      return;
-    }
-
-    setFormStatus("submitting");
-
-    // Compose mailto destination
-    const subjectLine = `[Inquiry: ${projectType}] from ${name}`;
-    const emailBody = `Hi Archana,\n\n${message}\n\nProject Type: ${projectType}\nFrom: ${name} (${email})`;
-    const mailtoUrl = `mailto:archanashaju89@gmail.com?subject=${encodeURIComponent(
-      subjectLine
-    )}&body=${encodeURIComponent(emailBody)}`;
-
-    setTimeout(() => {
-      window.location.href = mailtoUrl;
-      setFormStatus("success");
-    }, 600);
-  };
-
-  const handleReset = () => {
-    setName("");
-    setEmail("");
-    setMessage("");
-    setFormStatus("idle");
-    setErrorMessage("");
-  };
-
   return (
-    <main className="page-scroll contact-page">
-      {/* SECTION 01 — CONTACT HERO */}
-      <section className="contact-hero page-container" aria-labelledby="contact-hero-title">
-        <div className="contact-hero-top">
-          <div className="hero-kicker-pill">
-            <span className="live-dot" aria-hidden="true" />
-            <span>CONTACT // GET IN TOUCH</span>
-          </div>
-          <div className="hero-status-pill">
-            <span>AVAILABLE WORLDWIDE · REMOTE & FREELANCE</span>
-          </div>
+    <main className="page-scroll contact-page jj-contact-page">
+      <section className="jj-contact-wrap page-container" aria-labelledby="jj-contact-title">
+        <h1 id="jj-contact-title" className="jj-contact-heading">
+          GET IN TOUCH
+        </h1>
+
+        <div className="jj-contact-email-row">
+          <a href="mailto:archanashaju89@gmail.com" className="jj-contact-email">
+            archanashaju89@gmail.com
+          </a>
+          <button
+            type="button"
+            className="jj-contact-copy"
+            onClick={copyEmail}
+            aria-label="Copy email address"
+          >
+            {copied ? "Copied" : "Copy"}
+          </button>
         </div>
 
-        <div className="contact-hero-editorial">
-          <h1 id="contact-hero-title" className="contact-hero-heading">
-            Let's create something meaningful.
-          </h1>
-          <p className="contact-hero-desc">
-            Have a project in mind, an exciting opportunity, or simply want to connect? I'd love to
-            hear from you. Let's start a conversation.
-          </p>
-          <p className="contact-hero-subnote">Good things start with a conversation.</p>
-        </div>
-      </section>
-
-      {/* SECTION 02 & 03 — CONTACT INFO & CONTACT FORM */}
-      <section className="contact-main-section page-container">
-        <div className="contact-editorial-layout">
-          {/* SECTION 02 — CONTACT INFORMATION */}
-          <aside className="contact-sidebar">
-            <div className="contact-card-box">
-              <span className="sidebar-kicker">DIRECT CHANNELS</span>
-              <div className="contact-direct-group">
-                <span className="direct-label">EMAIL ADDRESS</span>
-                <a
-                  href="mailto:archanashaju89@gmail.com"
-                  className="direct-email-link"
-                  title="Send email to Archana"
-                >
-                  archanashaju89@gmail.com
-                </a>
-                <button
-                  type="button"
-                  className="btn-copy-email"
-                  onClick={copyEmail}
-                  aria-live="polite"
-                >
-                  {copyFeedback ? "✓ Copied to clipboard" : "Copy email address"}
-                </button>
-              </div>
-
-              <div className="contact-socials-group">
-                <span className="direct-label">PROFESSIONAL PROFILES</span>
-                <ul className="social-links-list">
-                  <li>
-                    <a
-                      href="https://www.linkedin.com/in/archanashaju"
-                      target="_blank"
-                      rel="noreferrer"
-                      className="social-row-link"
-                    >
-                      <span>LinkedIn</span>
-                      <span className="arrow-glyph">↗</span>
-                    </a>
-                  </li>
-                  <li>
-                    <a
-                      href="https://www.behance.net/archanashaju"
-                      target="_blank"
-                      rel="noreferrer"
-                      className="social-row-link"
-                    >
-                      <span>Behance</span>
-                      <span className="arrow-glyph">↗</span>
-                    </a>
-                  </li>
-                  <li>
-                    <a
-                      href="https://github.com/archanashaju"
-                      target="_blank"
-                      rel="noreferrer"
-                      className="social-row-link"
-                    >
-                      <span>GitHub</span>
-                      <span className="arrow-glyph">↗</span>
-                    </a>
-                  </li>
-                </ul>
-              </div>
-
-              <div className="contact-meta-card">
-                <div className="meta-row">
-                  <span>RESPONSE TIME</span>
-                  <b>Within 24–48 hours</b>
-                </div>
-                <div className="meta-row">
-                  <span>SERVICES</span>
-                  <b>UI/UX, SaaS, Systems</b>
-                </div>
-                <div className="meta-row">
-                  <span>COLLABORATION</span>
-                  <b>Remote Worldwide</b>
-                </div>
-              </div>
-            </div>
-          </aside>
-
-          {/* SECTION 03 — CONTACT FORM */}
-          <div className="contact-form-column">
-            <div className="contact-form-container">
-              <div className="form-head-meta">
-                <span className="form-mono-badge">COMMUNICATION DESK</span>
-                <span className="form-step-badge">STEP 01/01</span>
-              </div>
-
-              {formStatus === "success" ? (
-                <div className="form-feedback-card success">
-                  <div className="feedback-badge">✓ MESSAGE DRAFTED</div>
-                  <h3>Thank you, {name}!</h3>
-                  <p>
-                    Your message draft has been prepared and opened in your email client. If it did
-                    not open automatically, you can send it directly to{" "}
-                    <strong>archanashaju89@gmail.com</strong>.
-                  </p>
-                  <button type="button" className="btn-editorial btn-primary" onClick={handleReset}>
-                    Send Another Message
-                  </button>
-                </div>
-              ) : (
-                <form className="contact-editorial-form" onSubmit={handleSubmit} noValidate>
-                  {errorMessage && (
-                    <div className="form-error-banner" role="alert">
-                      {errorMessage}
-                    </div>
-                  )}
-
-                  <div className="form-field-group">
-                    <label htmlFor="contact-name" className="field-label">
-                      FULL NAME <span className="req">*</span>
-                    </label>
-                    <input
-                      id="contact-name"
-                      type="text"
-                      className="form-input"
-                      required
-                      placeholder="e.g. Alex Morgan"
-                      value={name}
-                      onChange={(e) => setName(e.target.value)}
-                    />
-                  </div>
-
-                  <div className="form-field-group">
-                    <label htmlFor="contact-email" className="field-label">
-                      EMAIL ADDRESS <span className="req">*</span>
-                    </label>
-                    <input
-                      id="contact-email"
-                      type="email"
-                      className="form-input"
-                      required
-                      placeholder="name@company.com"
-                      value={email}
-                      onChange={(e) => setEmail(e.target.value)}
-                    />
-                  </div>
-
-                  <div className="form-field-group">
-                    <label className="field-label">PROJECT TYPE / TOPIC</label>
-                    <div className="project-type-selector" role="radiogroup">
-                      {projectTypes.map((type) => (
-                        <button
-                          type="button"
-                          key={type}
-                          role="radio"
-                          aria-checked={projectType === type}
-                          className={`type-pill ${projectType === type ? "is-active" : ""}`}
-                          onClick={() => setProjectType(type)}
-                        >
-                          {type}
-                        </button>
-                      ))}
-                    </div>
-                  </div>
-
-                  <div className="form-field-group">
-                    <label htmlFor="contact-message" className="field-label">
-                      MESSAGE <span className="req">*</span>
-                    </label>
-                    <textarea
-                      id="contact-message"
-                      className="form-textarea"
-                      rows={5}
-                      required
-                      placeholder="Tell me about your project, goals, timeline, or idea..."
-                      value={message}
-                      onChange={(e) => setMessage(e.target.value)}
-                    />
-                  </div>
-
-                  <div className="form-foot-actions">
-                    <p className="form-direct-note">
-                      Submitting prepares a pre-filled email draft directly to{" "}
-                      <code>archanashaju89@gmail.com</code>.
-                    </p>
-                    <button
-                      type="submit"
-                      disabled={formStatus === "submitting"}
-                      className="btn-editorial btn-primary btn-submit"
-                    >
-                      {formStatus === "submitting" ? (
-                        <span>Preparing...</span>
-                      ) : (
-                        <>
-                          Send Message <span>→</span>
-                        </>
-                      )}
-                    </button>
-                  </div>
-                </form>
-              )}
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* SECTION 04 — FINAL CONTACT CTA */}
-      <section className="contact-closing-section page-container">
-        <div className="contact-closing-box">
-          <p className="contact-closing-line">Looking forward to hearing from you.</p>
-          <div className="contact-closing-signoff">
-            <span className="signoff-monogram">[a] [s]</span>
-            <span className="signoff-name">Archana Shaju · UI/UX Designer</span>
+        <div className="jj-contact-social">
+          <h2 className="jj-contact-social-label">Social:</h2>
+          <div className="jj-contact-social-grid">
+            <a href="https://www.linkedin.com" target="_blank" rel="noreferrer">
+              LinkedIn
+            </a>
+            <a href="https://www.behance.net" target="_blank" rel="noreferrer">
+              Behance
+            </a>
+            <a href="https://dribbble.com" target="_blank" rel="noreferrer">
+              Dribbble
+            </a>
+            <a href="https://www.instagram.com" target="_blank" rel="noreferrer">
+              Instagram
+            </a>
+            <a href="mailto:archanashaju89@gmail.com">Email</a>
+            <button type="button" className="jj-contact-nav-link" onClick={() => onNavigate?.("works")}>
+              Selected Work ?
+            </button>
           </div>
         </div>
       </section>
