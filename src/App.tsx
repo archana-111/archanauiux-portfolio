@@ -756,7 +756,7 @@ export default function App() {
           <div className="header-actions">
             <a
               className="icon-button"
-              href="https://www.linkedin.com"
+              href="https://www.linkedin.com/in/archana-shaju/"
               target="_blank"
               rel="noreferrer"
               aria-label="LinkedIn"
