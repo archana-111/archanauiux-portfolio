@@ -594,11 +594,11 @@ export function ContactPage({
               <div className="contact-direct-group">
                 <span className="direct-label">EMAIL ADDRESS</span>
                 <a
-                  href="mailto:archanashaju@gmail.com"
+                  href="mailto:archanashaju89@gmail.com"
                   className="direct-email-link"
                   title="Send email to Archana"
                 >
-                  archanashaju@gmail.com
+                  archanashaju89@gmail.com
                 </a>
                 <button
                   type="button"
@@ -681,7 +681,7 @@ export function ContactPage({
                   <p>
                     Your message draft has been prepared and opened in your email client. If it did
                     not open automatically, you can send it directly to{" "}
-                    <strong>archanashaju@gmail.com</strong>.
+                    <strong>archanashaju89@gmail.com</strong>.
                   </p>
                   <button type="button" className="btn-editorial btn-primary" onClick={handleReset}>
                     Send Another Message
@@ -761,7 +761,7 @@ export function ContactPage({
                   <div className="form-foot-actions">
                     <p className="form-direct-note">
                       Submitting prepares a pre-filled email draft directly to{" "}
-                      <code>archanashaju@gmail.com</code>.
+                      <code>archanashaju89@gmail.com</code>.
                     </p>
                     <button
                       type="submit"
