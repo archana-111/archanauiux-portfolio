@@ -166,32 +166,32 @@ const designSkills = [
 
 const journeyMilestones = [
   {
-    period: "Present Practice",
-    role: "Lead UI/UX Designer",
-    focus: "Web, Mobile & SaaS Product Ecosystems",
+    period: "2026",
+    role: "UI/UX Designer · Armia Systems Inc",
+    focus: "Responsive Mobile Apps & Web Dashboards",
     summary:
-      "Designing end-to-end user experiences that balance user needs with functional clarity. Leading design systems, responsive architectures, and high-fidelity interaction prototypes for modern platforms.",
+      "Gathered and evaluated user requirements with product managers and engineers to design responsive mobile apps, web dashboards, and management systems. Created wireframes, prototypes, user flows, and sitemaps in Figma, and troubleshot UX/responsiveness issues through iterative stakeholder reviews.",
   },
   {
-    period: "Product Design",
-    role: "Digital Systems & Interfaces",
-    focus: "Cross-functional Collaboration",
+    period: "2024 - 2025",
+    role: "UI/UX Designer · OPEQ Infotech Solutions",
+    focus: "CRM Dashboards & Responsive Interfaces",
     summary:
-      "Crafting multi-platform experiences including staffing platforms (Flexshft), Web3 platform interfaces (Hotcoin), and brand systems (Tiny Bits). Partnering closely with frontend engineers, product managers, and founders.",
+      "Gathered stakeholder requirements to design and optimize CRM dashboards and user workflows. Developed high-fidelity UI mockups and prototypes in Figma, conducted user testing and usability research, and maintained accessibility and style standards across live projects.",
   },
   {
-    period: "Methodology",
-    role: "Human-Centered Design",
-    focus: "Research, IA & Prototyping",
+    period: "2023",
+    role: "UI/UX Designer Intern · Techmindz powered by NDZ",
+    focus: "End-to-End UI & UX on Live Client Projects",
     summary:
-      "Deepening user-centric design methodologies: information architecture, interactive wireframing, usability reviews, and scalable design token specifications.",
+      "Collaborated with product and engineering teams on live client projects across both UI and UX phases. Created storyboards, wireframes, prototypes, and user flows in Figma and Adobe XD, and conducted usability testing to improve design quality.",
   },
   {
-    period: "Foundation",
-    role: "Design Education & Training",
-    focus: "UI/UX & Visual Communication",
+    period: "2020 - 2023",
+    role: "Computer Engineering · Met's School of Engineering, Mala",
+    focus: "Technical & Engineering Foundation",
     summary:
-      "Specialized training in UI/UX principles, design thinking, layout composition, typography, and responsive web standards.",
+      "Built a strong foundation in computer engineering, software systems, and problem-solving—bridging technical feasibility with human-centered product design.",
   },
 ];
 
