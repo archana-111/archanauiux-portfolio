@@ -324,7 +324,30 @@ export function AboutPage({
             const toneClass = idx === 0 ? "is-green" : idx === 1 ? "is-blue" : "is-amber";
             return (
               <article className="jj-process-card jj-reveal" key={stage.num}>
-                <div className={`jj-process-icon ${toneClass}`}>{stage.num}</div>
+                <div className={`jj-process-icon ${toneClass}`} aria-hidden="true">
+                  {idx === 0 && (
+                    <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
+                      <circle cx="12" cy="12" r="9" />
+                      <polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76" />
+                    </svg>
+                  )}
+                  {idx === 1 && (
+                    <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
+                      <path d="M12 19l7-7 3 3-7 7-3-3z" />
+                      <path d="M18 13l-1.5-7.5L2 2l3.5 14.5L13 18l5-5z" />
+                      <path d="M2 2l7.586 7.586" />
+                    </svg>
+                  )}
+                  {idx === 2 && (
+                    <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
+                      <rect x="9" y="3" width="6" height="5" rx="1" />
+                      <rect x="3" y="16" width="6" height="5" rx="1" />
+                      <rect x="15" y="16" width="6" height="5" rx="1" />
+                      <path d="M12 8v4" />
+                      <path d="M6 16v-2a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v2" />
+                    </svg>
+                  )}
+                </div>
                 <h3 className="jj-process-card-title">{stage.title}</h3>
                 <p className="jj-process-card-desc">{stage.description}</p>
               </article>
