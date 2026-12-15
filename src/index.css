@@ -4734,8 +4734,8 @@
 
 .jj-avatar-stage {
   position: relative;
-  width: min(460px, 92vw);
-  height: 260px;
+  width: min(520px, 94vw);
+  height: 320px;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -4743,21 +4743,21 @@
 
 .jj-avatar-glow {
   position: absolute;
-  width: 240px;
-  height: 240px;
+  width: 300px;
+  height: 300px;
   border-radius: 50%;
-  background: radial-gradient(circle, rgba(56, 189, 248, 0.24) 0%, rgba(6, 6, 6, 0) 70%);
+  background: radial-gradient(circle, rgba(56, 189, 248, 0.26) 0%, rgba(6, 6, 6, 0) 70%);
   pointer-events: none;
 }
 
 .jj-avatar-ring {
   position: relative;
-  width: 132px;
-  height: 132px;
+  width: 180px;
+  height: 180px;
   border-radius: 50%;
-  padding: 4px;
+  padding: 5px;
   background: linear-gradient(135deg, #38bdf8, #818cf8);
-  box-shadow: 0 0 36px rgba(56, 189, 248, 0.28);
+  box-shadow: 0 0 44px rgba(56, 189, 248, 0.32);
   z-index: 2;
 }
 
@@ -4771,23 +4771,41 @@
 
 .jj-avatar-name-tag {
   position: absolute;
-  bottom: 42px;
+  bottom: 52px;
   z-index: 3;
-  padding: 0.22rem 0.7rem;
+  padding: 0.26rem 0.8rem;
   border-radius: 999px;
   background: #38bdf8;
   color: #060606;
-  font-size: 0.72rem;
+  font-size: 0.76rem;
   font-weight: 600;
   box-shadow: 0 6px 16px rgba(0, 0, 0, 0.45);
+}
+
+@keyframes jjFloatA {
+  0%, 100% {
+    transform: translate(0, 0);
+  }
+  50% {
+    transform: translate(6px, -8px);
+  }
+}
+
+@keyframes jjFloatB {
+  0%, 100% {
+    transform: translate(0, 0);
+  }
+  50% {
+    transform: translate(-6px, 7px);
+  }
 }
 
 .jj-float-pill {
   position: absolute;
   z-index: 3;
-  padding: 0.35rem 0.85rem;
+  padding: 0.38rem 0.9rem;
   border-radius: 999px;
-  font-size: 0.76rem;
+  font-size: 0.78rem;
   font-weight: 600;
   color: #0a0a0a;
   box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
@@ -4795,27 +4813,31 @@
 }
 
 .jj-pill-yellow {
-  top: 26px;
-  left: 18px;
+  top: 30px;
+  left: 24px;
   background: #facc15;
+  animation: jjFloatA 5.2s ease-in-out infinite;
 }
 
 .jj-pill-purple {
-  top: 42px;
-  right: 14px;
+  top: 48px;
+  right: 18px;
   background: #c084fc;
+  animation: jjFloatB 6s ease-in-out infinite;
 }
 
 .jj-pill-pink {
-  bottom: 24px;
-  left: 28px;
+  bottom: 28px;
+  left: 34px;
   background: #f472b6;
+  animation: jjFloatB 5.6s ease-in-out infinite;
 }
 
 .jj-pill-blue {
-  bottom: 18px;
-  right: 24px;
+  bottom: 22px;
+  right: 28px;
   background: #60a5fa;
+  animation: jjFloatA 6.4s ease-in-out infinite;
 }
 
 /* 02. My Journey To Design (Alternating Center-Line Timeline) */
