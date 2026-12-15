@@ -504,7 +504,7 @@ export function ContactPage({
   const [errorMessage, setErrorMessage] = useState("");
 
   const copyEmail = () => {
-    navigator.clipboard?.writeText("archanashaju@gmail.com").then(
+    navigator.clipboard?.writeText("archanashaju89@gmail.com").then(
       () => {
         setCopyFeedback(true);
         setTimeout(() => setCopyFeedback(false), 2400);
@@ -540,7 +540,7 @@ export function ContactPage({
     // Compose mailto destination
     const subjectLine = `[Inquiry: ${projectType}] from ${name}`;
     const emailBody = `Hi Archana,\n\n${message}\n\nProject Type: ${projectType}\nFrom: ${name} (${email})`;
-    const mailtoUrl = `mailto:archanashaju@gmail.com?subject=${encodeURIComponent(
+    const mailtoUrl = `mailto:archanashaju89@gmail.com?subject=${encodeURIComponent(
       subjectLine
     )}&body=${encodeURIComponent(emailBody)}`;
 
