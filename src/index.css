@@ -4099,6 +4099,19 @@
   }
 }
 
+.jj-contact-split {
+  display: grid;
+  grid-template-columns: 1.05fr 0.95fr;
+  gap: clamp(32px, 5vw, 72px);
+  align-items: start;
+}
+
+@media (max-width: 860px) {
+  .jj-contact-split {
+    grid-template-columns: 1fr;
+  }
+}
+
 /* =========================================================================
    RESPONSIVE DESIGN & MOBILE OPTIMIZATIONS
    ========================================================================= */

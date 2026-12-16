@@ -738,6 +738,11 @@ export function ContactPage({
   onNavigate?: (route: string) => void;
 } = {}) {
   const [copied, setCopied] = useState(false);
+  const [name, setName] = useState("");
+  const [email, setEmail] = useState("");
+  const [message, setMessage] = useState("");
+  const [sent, setSent] = useState(false);
+  const [error, setError] = useState("");
 
   const copyEmail = () => {
     navigator.clipboard?.writeText("archanashaju89@gmail.com").then(
@@ -749,47 +754,137 @@ export function ContactPage({
     );
   };
 
+  const handleSubmit = (event: React.FormEvent) => {
+    event.preventDefault();
+    setError("");
+    if (!name.trim() || !email.trim() || !message.trim()) {
+      setError("Please fill in your name, email, and message.");
+      return;
+    }
+    const subject = `Project Inquiry from ${name.trim()}`;
+    const body = `Hi Archana,\n\n${message.trim()}\n\nFrom: ${name.trim()} (${email.trim()})`;
+    window.location.href = `mailto:archanashaju89@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+    setSent(true);
+  };
+
   return (
     <main className="page-scroll contact-page jj-contact-page">
-      <section className="jj-contact-wrap page-container" aria-labelledby="jj-contact-title">
-        <h1 id="jj-contact-title" className="jj-contact-heading">
-          GET IN TOUCH
-        </h1>
+      <section className="jj-contact-wrap page-container jj-contact-split" aria-labelledby="jj-contact-title">
+        <div className="jj-contact-left">
+          <h1 id="jj-contact-title" className="jj-contact-heading">
+            GET IN TOUCH
+          </h1>
 
-        <div className="jj-contact-email-row">
-          <a href="mailto:archanashaju89@gmail.com" className="jj-contact-email">
-            archanashaju89@gmail.com
-          </a>
-          <button
-            type="button"
-            className="jj-contact-copy"
-            onClick={copyEmail}
-            aria-label="Copy email address"
-          >
-            {copied ? "Copied" : "Copy"}
-          </button>
-        </div>
-
-        <div className="jj-contact-social">
-          <h2 className="jj-contact-social-label">Social:</h2>
-          <div className="jj-contact-social-grid">
-            <a href="https://www.linkedin.com" target="_blank" rel="noreferrer">
-              LinkedIn
+          <div className="jj-contact-email-row">
+            <a href="mailto:archanashaju89@gmail.com" className="jj-contact-email">
+              archanashaju89@gmail.com
             </a>
-            <a href="https://www.behance.net" target="_blank" rel="noreferrer">
-              Behance
-            </a>
-            <a href="https://dribbble.com" target="_blank" rel="noreferrer">
-              Dribbble
-            </a>
-            <a href="https://www.instagram.com" target="_blank" rel="noreferrer">
-              Instagram
-            </a>
-            <a href="mailto:archanashaju89@gmail.com">Email</a>
-            <button type="button" className="jj-contact-nav-link" onClick={() => onNavigate?.("works")}>
-              Selected Work ?
+            <button
+              type="button"
+              className="jj-contact-copy"
+              onClick={copyEmail}
+              aria-label="Copy email address"
+            >
+              {copied ? "Copied" : "Copy"}
             </button>
           </div>
+
+          <div className="jj-contact-social">
+            <h2 className="jj-contact-social-label">Social:</h2>
+            <div className="jj-contact-social-grid">
+              <a href="https://www.linkedin.com" target="_blank" rel="noreferrer">
+                LinkedIn
+              </a>
+              <a href="https://www.behance.net" target="_blank" rel="noreferrer">
+                Behance
+              </a>
+              <a href="https://dribbble.com" target="_blank" rel="noreferrer">
+                Dribbble
+              </a>
+              <a href="https://www.instagram.com" target="_blank" rel="noreferrer">
+                Instagram
+              </a>
+              <a href="mailto:archanashaju89@gmail.com">Email</a>
+              <button type="button" className="jj-contact-nav-link" onClick={() => onNavigate?.("works")}>
+                Selected Work →
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div className="contact-form-container jj-contact-right">
+          {sent ? (
+            <div className="form-feedback-card success">
+              <div className="feedback-badge">✓ MESSAGE READY</div>
+              <h3>Thank you, {name}!</h3>
+              <p>
+                Your email draft has been opened. You can also reach me directly at{" "}
+                <strong>archanashaju89@gmail.com</strong>.
+              </p>
+              <button
+                type="button"
+                className="btn-editorial btn-primary"
+                onClick={() => {
+                  setName("");
+                  setEmail("");
+                  setMessage("");
+                  setSent(false);
+                }}
+              >
+                Send Another
+              </button>
+            </div>
+          ) : (
+            <form className="contact-editorial-form" onSubmit={handleSubmit} noValidate>
+              {error && (
+                <div className="form-error-banner" role="alert">
+                  {error}
+                </div>
+              )}
+              <div className="form-field-group">
+                <label htmlFor="jj-contact-name" className="field-label">
+                  NAME <span className="req">*</span>
+                </label>
+                <input
+                  id="jj-contact-name"
+                  type="text"
+                  className="form-input"
+                  placeholder="Your name"
+                  value={name}
+                  onChange={(e) => setName(e.target.value)}
+                />
+              </div>
+              <div className="form-field-group">
+                <label htmlFor="jj-contact-email" className="field-label">
+                  EMAIL <span className="req">*</span>
+                </label>
+                <input
+                  id="jj-contact-email"
+                  type="email"
+                  className="form-input"
+                  placeholder="you@example.com"
+                  value={email}
+                  onChange={(e) => setEmail(e.target.value)}
+                />
+              </div>
+              <div className="form-field-group">
+                <label htmlFor="jj-contact-message" className="field-label">
+                  MESSAGE <span className="req">*</span>
+                </label>
+                <textarea
+                  id="jj-contact-message"
+                  className="form-textarea"
+                  rows={4}
+                  placeholder="Tell me about your project..."
+                  value={message}
+                  onChange={(e) => setMessage(e.target.value)}
+                />
+              </div>
+              <button type="submit" className="btn-editorial btn-primary btn-submit">
+                Send Message <span>→</span>
+              </button>
+            </form>
+          )}
         </div>
       </section>
     </main>
