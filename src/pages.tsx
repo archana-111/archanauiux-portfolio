@@ -125,6 +125,56 @@ const designProcessStages = [
   },
 ];
 
+const whatIDoItems = [
+  {
+    num: "/01",
+    title: "Product & UI/UX Design",
+    description:
+      "Designing end-to-end web, mobile, and SaaS experiences—from user research and information architecture to polished, intuitive interfaces.",
+  },
+  {
+    num: "/02",
+    title: "AI-Assisted Design",
+    description:
+      "Accelerating ideation, wireframing, and layout exploration with AI design workflows including Figma AI, UX Pilot, and Stitch.",
+  },
+  {
+    num: "/03",
+    title: "Design Systems & Prototypes",
+    description:
+      "Building scalable component libraries, design tokens, and interactive prototypes that bridge visual craft with engineering handoff.",
+  },
+  {
+    num: "/04",
+    title: "Frontend Dev by Vibe Coding",
+    description:
+      "Bringing static concepts to life as responsive, interactive frontend experiences through vibe coding and modern web technologies.",
+  },
+];
+
+const skillsAndTools = {
+  skills: [
+    "User Research & Flows",
+    "Information Architecture",
+    "Wireframing & Ideation",
+    "UI & Visual Design",
+    "Design Systems & Tokens",
+    "Interactive Prototyping",
+    "AI-Assisted UI/UX",
+    "Frontend Dev (Vibe Coding)",
+  ],
+  tools: [
+    "Figma",
+    "Figma AI",
+    "UX Pilot",
+    "Stitch",
+    "Adobe XD",
+    "Adobe Photoshop",
+    "Adobe Illustrator",
+    "React & Tailwind CSS",
+  ],
+};
+
 const bigCapabilities = [
   "UI/UX DESIGN",
   "SAAS & DASHBOARD PLATFORMS",
@@ -322,6 +372,68 @@ export function AboutPage({
               </article>
             );
           })}
+        </div>
+      </section>
+
+      {/* What I Do Section */}
+      <section className="clone-value-section page-container" aria-labelledby="clone-whatido-title">
+        <div className="clone-value-header">
+          <div className="value-header-left">
+            <span className="bullet-kicker">• What I Do</span>
+            <h2 id="clone-whatido-title" className="clone-value-title">
+              What I Do
+            </h2>
+          </div>
+          <div className="value-header-right">
+            <p className="value-subnote">
+              From early discovery to AI-assisted exploration and interactive frontend builds.
+            </p>
+          </div>
+        </div>
+
+        <div className="clone-value-grid">
+          {whatIDoItems.map((item) => (
+            <div className="clone-value-card" key={item.num}>
+              <div className="value-card-num">{item.num}</div>
+              <h3 className="value-card-title">{item.title}</h3>
+              <p className="value-card-desc">{item.description}</p>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      {/* Skills & Tools Section */}
+      <section className="clone-toolkit-section page-container" aria-labelledby="clone-skills-tools-title">
+        <div className="toolkit-editorial-head">
+          <span className="bullet-kicker">• Stack</span>
+          <h2 id="clone-skills-tools-title" className="toolkit-editorial-title">
+            Skills &amp; Tools
+          </h2>
+        </div>
+
+        <div className="clone-toolkit-grid">
+          <div className="toolkit-card-col">
+            <h3 className="toolkit-group-label">SKILLS</h3>
+            <div className="toolkit-skills-tags">
+              {skillsAndTools.skills.map((skill) => (
+                <span className="skill-badge" key={skill}>
+                  {skill}
+                </span>
+              ))}
+            </div>
+          </div>
+
+          <div className="toolkit-card-col">
+            <h3 className="toolkit-group-label">TOOLS</h3>
+            <div className="toolkit-tools-list">
+              {skillsAndTools.tools.map((tool) => (
+                <div className="toolkit-tool-item" key={tool}>
+                  <span className="tool-bullet" />
+                  <span className="tool-title">{tool}</span>
+                </div>
+              ))}
+            </div>
+          </div>
         </div>
       </section>
 
