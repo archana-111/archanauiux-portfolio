@@ -1338,6 +1338,7 @@
 .clone-toolkit-section,
 .clone-journey-section {
   margin-top: clamp(80px, 9vw, 120px);
+  margin-bottom: clamp(5rem, 9vw, 8.5rem);
 }
 
 .toolkit-editorial-head,
