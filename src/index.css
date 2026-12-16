@@ -4122,21 +4122,97 @@
 }
 
 .jj-contact-right {
-  padding: clamp(32px, 4vw, 48px);
+  padding: 0;
   display: flex;
   flex-direction: column;
   justify-content: center;
 }
 
-.jj-contact-right .form-textarea {
-  min-height: 150px;
+.jj-line-form {
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+}
+
+.jj-line-row-2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+}
+
+.jj-line-field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.jj-line-label {
+  font:
+    400 10px/1 "PP Neue Montreal Mono",
+    monospace;
+  letter-spacing: 0.08em;
+  color: var(--muted);
+  text-transform: uppercase;
+}
+
+.jj-line-input {
+  width: 100%;
+  border: 0;
+  border-bottom: 1px solid var(--line);
+  border-radius: 0;
+  background: transparent;
+  color: var(--ink);
+  padding: 8px 0 12px;
+  font-family: "Oracle", sans-serif;
+  font-size: 14.5px;
+  outline: none;
+  transition: border-color 0.2s ease;
+}
+
+.jj-line-input::placeholder {
+  color: var(--muted);
+  opacity: 0.7;
+}
+
+.jj-line-input:focus {
+  border-bottom-color: var(--ink);
+}
+
+.jj-line-textarea {
+  min-height: 110px;
+  resize: vertical;
+}
+
+.jj-line-actions {
+  margin-top: 4px;
+}
+
+.jj-line-submit {
+  padding: 13px 26px;
+  border-radius: 999px;
+  border: 0;
+  background: var(--ink);
+  color: var(--surface);
+  font-family: "Oracle", sans-serif;
+  font-size: 13.5px;
+  font-weight: 500;
+  cursor: pointer;
+  transition:
+    opacity 0.2s ease,
+    transform 0.2s ease;
+}
+
+.jj-line-submit:hover {
+  opacity: 0.88;
+  transform: translateY(-1px);
 }
 
 @media (max-width: 860px) {
   .jj-contact-page {
     justify-content: flex-start;
   }
-  .jj-contact-split {
+  .jj-contact-split,
+  .jj-line-row-2 {
     grid-template-columns: 1fr;
   }
 }

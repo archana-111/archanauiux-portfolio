@@ -740,6 +740,7 @@ export function ContactPage({
   const [copied, setCopied] = useState(false);
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
+  const [subject, setSubject] = useState("");
   const [message, setMessage] = useState("");
   const [sent, setSent] = useState(false);
   const [error, setError] = useState("");
@@ -761,9 +762,11 @@ export function ContactPage({
       setError("Please fill in your name, email, and message.");
       return;
     }
-    const subject = `Project Inquiry from ${name.trim()}`;
+    const mailSubject = subject.trim()
+      ? `${subject.trim()} — from ${name.trim()}`
+      : `Project Inquiry from ${name.trim()}`;
     const body = `Hi Archana,\n\n${message.trim()}\n\nFrom: ${name.trim()} (${email.trim()})`;
-    window.location.href = `mailto:archanashaju89@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+    window.location.href = `mailto:archanashaju89@gmail.com?subject=${encodeURIComponent(mailSubject)}&body=${encodeURIComponent(body)}`;
     setSent(true);
   };
 
@@ -812,7 +815,7 @@ export function ContactPage({
           </div>
         </div>
 
-        <div className="contact-form-container jj-contact-right">
+        <div className="jj-contact-right jj-line-form-wrap">
           {sent ? (
             <div className="form-feedback-card success">
               <div className="feedback-badge">✓ MESSAGE READY</div>
@@ -827,6 +830,7 @@ export function ContactPage({
                 onClick={() => {
                   setName("");
                   setEmail("");
+                  setSubject("");
                   setMessage("");
                   setSent(false);
                 }}
@@ -835,54 +839,74 @@ export function ContactPage({
               </button>
             </div>
           ) : (
-            <form className="contact-editorial-form" onSubmit={handleSubmit} noValidate>
+            <form className="jj-line-form" onSubmit={handleSubmit} noValidate>
               {error && (
                 <div className="form-error-banner" role="alert">
                   {error}
                 </div>
               )}
-              <div className="form-field-group">
-                <label htmlFor="jj-contact-name" className="field-label">
-                  NAME <span className="req">*</span>
+              <div className="jj-line-row-2">
+                <div className="jj-line-field">
+                  <label htmlFor="jj-contact-name" className="jj-line-label">
+                    NAME
+                  </label>
+                  <input
+                    id="jj-contact-name"
+                    type="text"
+                    className="jj-line-input"
+                    placeholder="Your name"
+                    value={name}
+                    onChange={(e) => setName(e.target.value)}
+                  />
+                </div>
+                <div className="jj-line-field">
+                  <label htmlFor="jj-contact-email" className="jj-line-label">
+                    EMAIL
+                  </label>
+                  <input
+                    id="jj-contact-email"
+                    type="email"
+                    className="jj-line-input"
+                    placeholder="you@domain.com"
+                    value={email}
+                    onChange={(e) => setEmail(e.target.value)}
+                  />
+                </div>
+              </div>
+
+              <div className="jj-line-field">
+                <label htmlFor="jj-contact-subject" className="jj-line-label">
+                  SUBJECT
                 </label>
                 <input
-                  id="jj-contact-name"
+                  id="jj-contact-subject"
                   type="text"
-                  className="form-input"
-                  placeholder="Your name"
-                  value={name}
-                  onChange={(e) => setName(e.target.value)}
+                  className="jj-line-input"
+                  placeholder="What's it about?"
+                  value={subject}
+                  onChange={(e) => setSubject(e.target.value)}
                 />
               </div>
-              <div className="form-field-group">
-                <label htmlFor="jj-contact-email" className="field-label">
-                  EMAIL <span className="req">*</span>
-                </label>
-                <input
-                  id="jj-contact-email"
-                  type="email"
-                  className="form-input"
-                  placeholder="you@example.com"
-                  value={email}
-                  onChange={(e) => setEmail(e.target.value)}
-                />
-              </div>
-              <div className="form-field-group">
-                <label htmlFor="jj-contact-message" className="field-label">
-                  MESSAGE <span className="req">*</span>
+
+              <div className="jj-line-field">
+                <label htmlFor="jj-contact-message" className="jj-line-label">
+                  MESSAGE
                 </label>
                 <textarea
                   id="jj-contact-message"
-                  className="form-textarea"
+                  className="jj-line-input jj-line-textarea"
                   rows={4}
-                  placeholder="Tell me about your project..."
+                  placeholder="Tell me a bit about the project, timeline, or anything useful."
                   value={message}
                   onChange={(e) => setMessage(e.target.value)}
                 />
               </div>
-              <button type="submit" className="btn-editorial btn-primary btn-submit">
-                Send Message <span>→</span>
-              </button>
+
+              <div className="jj-line-actions">
+                <button type="submit" className="jj-line-submit">
+                  Send message
+                </button>
+              </div>
             </form>
           )}
         </div>
