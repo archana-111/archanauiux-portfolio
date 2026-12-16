@@ -906,6 +906,9 @@ export function ContactPage({
                 <button type="submit" className="jj-line-submit">
                   Send message
                 </button>
+                <p className="jj-line-privacy">
+                  By sending this message, you agree to my <span>Privacy Policy</span>.
+                </p>
               </div>
             </form>
           )}

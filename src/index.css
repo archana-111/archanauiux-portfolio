@@ -4131,7 +4131,7 @@
 .jj-line-form {
   display: flex;
   flex-direction: column;
-  gap: 28px;
+  gap: 32px;
 }
 
 .jj-line-row-2 {
@@ -4179,12 +4179,27 @@
 }
 
 .jj-line-textarea {
-  min-height: 110px;
-  resize: vertical;
+  min-height: 130px;
+  resize: none;
 }
 
 .jj-line-actions {
   margin-top: 4px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 14px;
+}
+
+.jj-line-privacy {
+  margin: 0;
+  font-size: 11px;
+  color: var(--muted);
+}
+
+.jj-line-privacy span {
+  text-decoration: underline;
+  text-underline-offset: 3px;
 }
 
 .jj-line-submit {
