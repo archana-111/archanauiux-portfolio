@@ -580,13 +580,6 @@ export function AboutPage({
               effortless and impactful.
             </h2>
           </div>
-          <button
-            type="button"
-            className="dp-cta"
-            onClick={() => onNavigate?.("contact")}
-          >
-            Get in touch
-          </button>
         </div>
 
         <div className="dp-grid">
