@@ -815,7 +815,7 @@ export function ContactPage({
               <a href="https://www.linkedin.com" target="_blank" rel="noreferrer">
                 LinkedIn
               </a>
-              <a href="https://www.behance.net" target="_blank" rel="noreferrer">
+              <a href="https://www.behance.net/archanawork" target="_blank" rel="noreferrer">
                 Behance
               </a>
               <a href="mailto:archanashaju89@gmail.com">Email</a>
