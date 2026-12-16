@@ -273,9 +273,9 @@ function ToolIcon({ name }: { name: string }) {
     case "UX Pilot":
       return (
         <svg className="tool-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-          <rect x="3" y="3" width="18" height="18" rx="5" fill="#4F46E5" />
+          <rect x="2.5" y="2.5" width="19" height="19" rx="5" fill="#2563EB" />
           <path
-            d="M12 6.5 13.8 10.7 18 12.5 13.8 14.3 12 18.5 10.2 14.3 6 12.5 10.2 10.7Z"
+            d="M17.5 6.5 6.8 11.2l4.1 1.7 1.7 4.1 4.9-10.5Z"
             fill="#FFFFFF"
           />
         </svg>
@@ -283,15 +283,13 @@ function ToolIcon({ name }: { name: string }) {
     case "Stitch":
       return (
         <svg className="tool-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-          <rect x="3" y="3" width="18" height="18" rx="5" fill="#10B981" />
+          <rect x="2.5" y="2.5" width="19" height="19" rx="5" fill="#1A73E8" />
           <path
-            d="M7.5 14.5c2-4 3.5-4 4.5 0s2.5 4 4.5 0"
+            d="M15.5 8.5c0-1.4-1.5-2.2-3.5-2.2s-3.5.9-3.5 2.3c0 1.5 1.6 2 3.5 2.4 2 .4 3.5.9 3.5 2.5 0 1.5-1.5 2.5-3.5 2.5s-3.5-.9-3.5-2.3"
             stroke="#FFFFFF"
             strokeWidth="2.1"
             strokeLinecap="round"
           />
-          <circle cx="7.5" cy="9.5" r="1.4" fill="#FFFFFF" />
-          <circle cx="16.5" cy="9.5" r="1.4" fill="#FFFFFF" />
         </svg>
       );
     case "Adobe XD":
