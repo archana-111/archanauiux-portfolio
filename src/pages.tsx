@@ -818,12 +818,6 @@ export function ContactPage({
               <a href="https://www.behance.net" target="_blank" rel="noreferrer">
                 Behance
               </a>
-              <a href="https://dribbble.com" target="_blank" rel="noreferrer">
-                Dribbble
-              </a>
-              <a href="https://www.instagram.com" target="_blank" rel="noreferrer">
-                Instagram
-              </a>
               <a href="mailto:archanashaju89@gmail.com">Email</a>
               <button type="button" className="jj-contact-nav-link" onClick={() => onNavigate?.("works")}>
                 Selected Work →
