@@ -5451,12 +5451,20 @@
   transform: translateY(0);
 }
 
-.jj-process-card.jj-reveal:nth-child(2) {
+.jj-process-card.jj-reveal:nth-child(2),
+.whatido-row.jj-reveal:nth-child(2),
+.toolkit-card-col.jj-reveal:nth-child(2),
+.jj-contact-right.jj-reveal {
   transition-delay: 0.1s;
 }
 
-.jj-process-card.jj-reveal:nth-child(3) {
+.jj-process-card.jj-reveal:nth-child(3),
+.whatido-row.jj-reveal:nth-child(3) {
   transition-delay: 0.2s;
+}
+
+.whatido-row.jj-reveal:nth-child(4) {
+  transition-delay: 0.3s;
 }
 
 @media (prefers-reduced-motion: reduce) {

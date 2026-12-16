@@ -507,7 +507,7 @@ export function AboutPage({
 
       {/* What I Do Section */}
       <section className="clone-value-section page-container" aria-labelledby="clone-whatido-title">
-        <div className="clone-value-header">
+        <div className="clone-value-header jj-reveal">
           <div className="value-header-left">
             <span className="bullet-kicker">• What I Do</span>
             <h2 id="clone-whatido-title" className="clone-value-title">
@@ -523,7 +523,7 @@ export function AboutPage({
 
         <div className="whatido-list" role="list">
           {whatIDoItems.map((item, idx) => (
-            <div className="whatido-row" key={item.num} role="listitem">
+            <div className="whatido-row jj-reveal" key={item.num} role="listitem">
               <div className="whatido-content">
                 <h3 className="whatido-title">{item.title}</h3>
                 <p className="whatido-desc">{item.description}</p>
@@ -536,7 +536,7 @@ export function AboutPage({
 
       {/* Skills & Tools Section */}
       <section className="clone-toolkit-section page-container" aria-labelledby="clone-skills-tools-title">
-        <div className="toolkit-editorial-head">
+        <div className="toolkit-editorial-head jj-reveal">
           <span className="bullet-kicker">• Stack</span>
           <h2 id="clone-skills-tools-title" className="toolkit-editorial-title">
             Skills &amp; Tools
@@ -544,7 +544,7 @@ export function AboutPage({
         </div>
 
         <div className="clone-toolkit-grid">
-          <div className="toolkit-card-col">
+          <div className="toolkit-card-col jj-reveal">
             <h3 className="toolkit-group-label">SKILLS</h3>
             <div className="toolkit-skills-tags">
               {skillsAndTools.skills.map((skill) => (
@@ -555,7 +555,7 @@ export function AboutPage({
             </div>
           </div>
 
-          <div className="toolkit-card-col">
+          <div className="toolkit-card-col jj-reveal">
             <h3 className="toolkit-group-label">TOOLS</h3>
             <div className="toolkit-tools-list">
               {skillsAndTools.tools.map((tool) => (
@@ -679,7 +679,7 @@ export function WorksPage({ onNavigate }: { onNavigate?: (route: string) => void
             item.slug === "ucollabit";
           return (
             <a
-              className="experiment"
+              className="experiment jj-reveal"
               href={item.href}
               key={item.slug}
               target={isInternal ? undefined : "_blank"}
@@ -775,7 +775,7 @@ export function ContactPage({
   return (
     <main className="page-scroll contact-page jj-contact-page">
       <section className="jj-contact-wrap page-container jj-contact-split" aria-labelledby="jj-contact-title">
-        <div className="jj-contact-left">
+        <div className="jj-contact-left jj-reveal">
           <div>
             <h1 id="jj-contact-title" className="jj-contact-headline">
               Let’s build something worth shipping.
@@ -823,7 +823,7 @@ export function ContactPage({
           </div>
         </div>
 
-        <div className="jj-contact-right jj-line-form-wrap">
+        <div className="jj-contact-right jj-line-form-wrap jj-reveal">
           {sent ? (
             <div className="form-feedback-card success">
               <div className="feedback-badge">✓ MESSAGE READY</div>

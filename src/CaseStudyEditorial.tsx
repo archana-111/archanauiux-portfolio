@@ -16,7 +16,7 @@ export function EditorialMotive({
   offsetBody,
 }: EditorialMotiveProps) {
   return (
-    <section className="ed-block page-container">
+    <section className="ed-block jj-reveal page-container">
       <div className="ed-kicker-row">
         <span className="ed-dot" aria-hidden="true" />
         <span>{kicker}</span>
@@ -48,7 +48,7 @@ export function EditorialGoal({
   offsetBody,
 }: EditorialGoalProps) {
   return (
-    <section className="ed-block page-container">
+    <section className="ed-block jj-reveal page-container">
       <div className="ed-kicker-row">
         <span className="ed-num">{num}</span>
         <span>{kicker}</span>
@@ -82,7 +82,7 @@ export function EditorialPillars({
   items,
 }: EditorialPillarsProps) {
   return (
-    <section className="ed-block page-container">
+    <section className="ed-block jj-reveal page-container">
       <div className="ed-kicker-row">
         <span className="ed-num">{num}</span>
         <span>{kicker}</span>
@@ -124,7 +124,7 @@ export function EditorialCredits({
   credits,
 }: EditorialCreditsProps) {
   return (
-    <section className="ed-block page-container">
+    <section className="ed-block jj-reveal page-container">
       <div className="ed-credits-grid">
         <div>
           <div className="ed-kicker-row">
