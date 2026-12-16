@@ -570,55 +570,73 @@ export function AboutPage({
       {/* ====================================================================
           03. DESIGN PROCESS (3-CARD DARK GRID)
           ==================================================================== */}
-      <section className="jj-process page-container" aria-labelledby="jj-process-title">
-        <div className="jj-process-head">
-          <div className="jj-hero-kicker jj-hero-kicker--left">
-            <span className="jj-green-dot" aria-hidden="true" />
-            <span>METHODOLOGY</span>
+      <section className="dp-section page-container" aria-labelledby="jj-process-title">
+        <div className="dp-header jj-reveal">
+          <div>
+            <span className="dp-kicker">// HOW IT WORKS</span>
+            <h2 id="jj-process-title" className="dp-title">
+              Design process made
+              <br />
+              effortless and impactful.
+            </h2>
           </div>
-          <h2 id="jj-process-title" className="jj-process-title">
-            Design Process
-          </h2>
-          <p className="jj-process-subtitle">
-            Every project is different, but my approach follows a thoughtful methodology that turns
-            user insights into intuitive, scalable digital experiences.
-          </p>
+          <button
+            type="button"
+            className="dp-cta"
+            onClick={() => onNavigate?.("contact")}
+          >
+            Get in touch
+          </button>
         </div>
 
-        <div className="jj-process-cards">
-          {designProcessStages.slice(0, 3).map((stage, idx) => {
-            const toneClass = idx === 0 ? "is-green" : idx === 1 ? "is-blue" : "is-amber";
-            return (
-              <article className="jj-process-card jj-reveal" key={stage.num}>
-                <div className={`jj-process-icon ${toneClass}`} aria-hidden="true">
-                  {idx === 0 && (
-                    <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
-                      <circle cx="12" cy="12" r="9" />
-                      <polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76" />
-                    </svg>
-                  )}
-                  {idx === 1 && (
-                    <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
-                      <path d="M12 19l7-7 3 3-7 7-3-3z" />
-                      <path d="M18 13l-1.5-7.5L2 2l3.5 14.5L13 18l5-5z" />
-                      <path d="M2 2l7.586 7.586" />
-                    </svg>
-                  )}
-                  {idx === 2 && (
-                    <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
-                      <rect x="9" y="3" width="6" height="5" rx="1" />
-                      <rect x="3" y="16" width="6" height="5" rx="1" />
-                      <rect x="15" y="16" width="6" height="5" rx="1" />
-                      <path d="M12 8v4" />
-                      <path d="M6 16v-2a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v2" />
-                    </svg>
-                  )}
-                </div>
-                <h3 className="jj-process-card-title">{stage.title}</h3>
-                <p className="jj-process-card-desc">{stage.description}</p>
-              </article>
-            );
-          })}
+        <div className="dp-grid">
+          <svg
+            className="dp-path-svg"
+            viewBox="0 0 1120 260"
+            fill="none"
+            preserveAspectRatio="none"
+            aria-hidden="true"
+          >
+            <path
+              d="M 180 0 C 200 175, 420 195, 515 110 C 565 65, 545 0, 500 0 C 460 0, 480 185, 680 185 C 790 185, 860 140, 920 82"
+              stroke="currentColor"
+              strokeWidth="1.5"
+              strokeDasharray="6 6"
+            />
+            <path
+              d="M 885 72 L 942 66 L 916 118"
+              stroke="currentColor"
+              strokeWidth="1.5"
+              strokeDasharray="6 6"
+              strokeLinejoin="round"
+            />
+          </svg>
+
+          {[
+            {
+              num: "01.",
+              title: "Discover & Define",
+              desc: "Share your goals, audience, and product vision. I research the problem space, map user flows, and define a clear direction.",
+            },
+            {
+              num: "02.",
+              title: "Design & Prototype",
+              desc: "I craft clean, scalable interfaces, design systems, and interactive prototypes—combining visual craft with AI-assisted exploration.",
+            },
+            {
+              num: "03.",
+              title: "Deliver & Iterate",
+              desc: "Receive production-ready specs or live frontend builds via vibe coding, refined through usability feedback for real-world impact.",
+            },
+          ].map((step) => (
+            <article className="dp-card jj-reveal" key={step.num}>
+              <span className="dp-num">{step.num}</span>
+              <div className="dp-card-body">
+                <h3 className="dp-card-title">{step.title}</h3>
+                <p className="dp-card-desc">{step.desc}</p>
+              </div>
+            </article>
+          ))}
         </div>
       </section>
 
