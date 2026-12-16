@@ -4118,7 +4118,26 @@
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  gap: 32px;
+  gap: 36px;
+}
+
+.jj-contact-headline {
+  font-family: "Oracle", sans-serif;
+  font-size: clamp(2.4rem, 4.4vw, 3.8rem);
+  font-weight: 500;
+  line-height: 1.06;
+  letter-spacing: -0.035em;
+  color: var(--ink);
+  margin: 0 0 18px;
+  max-width: 14ch;
+}
+
+.jj-contact-sub {
+  font-size: 14.5px;
+  line-height: 1.6;
+  color: var(--muted);
+  margin: 0 0 28px;
+  max-width: 44ch;
 }
 
 .jj-contact-right {

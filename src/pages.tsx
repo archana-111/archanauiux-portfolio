@@ -774,22 +774,28 @@ export function ContactPage({
     <main className="page-scroll contact-page jj-contact-page">
       <section className="jj-contact-wrap page-container jj-contact-split" aria-labelledby="jj-contact-title">
         <div className="jj-contact-left">
-          <h1 id="jj-contact-title" className="jj-contact-heading">
-            GET IN TOUCH
-          </h1>
+          <div>
+            <h1 id="jj-contact-title" className="jj-contact-headline">
+              Let’s build something worth shipping.
+            </h1>
+            <p className="jj-contact-sub">
+              Briefs, collaborations, or a quick question — drop a note. I read everything and
+              usually reply within a couple of working days.
+            </p>
 
-          <div className="jj-contact-email-row">
-            <a href="mailto:archanashaju89@gmail.com" className="jj-contact-email">
-              archanashaju89@gmail.com
-            </a>
-            <button
-              type="button"
-              className="jj-contact-copy"
-              onClick={copyEmail}
-              aria-label="Copy email address"
-            >
-              {copied ? "Copied" : "Copy"}
-            </button>
+            <div className="jj-contact-email-row">
+              <a href="mailto:archanashaju89@gmail.com" className="jj-contact-email">
+                archanashaju89@gmail.com ↗
+              </a>
+              <button
+                type="button"
+                className="jj-contact-copy"
+                onClick={copyEmail}
+                aria-label="Copy email address"
+              >
+                {copied ? "Copied" : "Copy"}
+              </button>
+            </div>
           </div>
 
           <div className="jj-contact-social">
