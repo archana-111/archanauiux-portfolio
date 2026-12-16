@@ -4099,14 +4099,43 @@
   }
 }
 
+.jj-contact-page {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding-top: 86px;
+  padding-bottom: 48px;
+}
+
 .jj-contact-split {
   display: grid;
   grid-template-columns: 1.05fr 0.95fr;
   gap: clamp(32px, 5vw, 72px);
-  align-items: start;
+  align-items: stretch;
+}
+
+.jj-contact-left {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 32px;
+}
+
+.jj-contact-right {
+  padding: clamp(32px, 4vw, 48px);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.jj-contact-right .form-textarea {
+  min-height: 150px;
 }
 
 @media (max-width: 860px) {
+  .jj-contact-page {
+    justify-content: flex-start;
+  }
   .jj-contact-split {
     grid-template-columns: 1fr;
   }
