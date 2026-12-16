@@ -245,6 +245,136 @@ const journeyMilestones = [
   },
 ];
 
+function ToolIcon({ name }: { name: string }) {
+  switch (name) {
+    case "Figma":
+      return (
+        <svg className="tool-icon" viewBox="0 0 24 24" aria-hidden="true">
+          <path fill="#F24E1E" d="M8.5 3h3.5v6H8.5a3 3 0 1 1 0-6Z" />
+          <path fill="#FF7262" d="M12 3h3.5a3 3 0 1 1 0 6H12V3Z" />
+          <path fill="#A259FF" d="M8.5 9H12v6H8.5a3 3 0 1 1 0-6Z" />
+          <path fill="#1ABCFE" d="M15.5 9a3 3 0 1 1 0 6 3 3 0 0 1 0-6Z" />
+          <path fill="#0ACF83" d="M8.5 15H12v3a3 3 0 1 1-3.5-3Z" />
+        </svg>
+      );
+    case "Figma AI":
+      return (
+        <svg className="tool-icon" viewBox="0 0 24 24" aria-hidden="true">
+          <path fill="#A259FF" d="M8.5 4h3.5v5.5H8.5a2.75 2.75 0 1 1 0-5.5Z" />
+          <path fill="#FF7262" d="M12 4h3.5a2.75 2.75 0 1 1 0 5.5H12V4Z" />
+          <path fill="#1ABCFE" d="M8.5 9.5H12V15H8.5a2.75 2.75 0 1 1 0-5.5Z" />
+          <path fill="#0ACF83" d="M8.5 15H12v2.75A2.75 2.75 0 1 1 8.5 15Z" />
+          <path
+            fill="#FACC15"
+            d="M17.5 11.5 18.4 13.6 20.5 14.5 18.4 15.4 17.5 17.5 16.6 15.4 14.5 14.5 16.6 13.6Z"
+          />
+        </svg>
+      );
+    case "UX Pilot":
+      return (
+        <svg className="tool-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <rect x="3" y="3" width="18" height="18" rx="5" fill="#4F46E5" />
+          <path
+            d="M12 6.5 13.8 10.7 18 12.5 13.8 14.3 12 18.5 10.2 14.3 6 12.5 10.2 10.7Z"
+            fill="#FFFFFF"
+          />
+        </svg>
+      );
+    case "Stitch":
+      return (
+        <svg className="tool-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <rect x="3" y="3" width="18" height="18" rx="5" fill="#10B981" />
+          <path
+            d="M7.5 14.5c2-4 3.5-4 4.5 0s2.5 4 4.5 0"
+            stroke="#FFFFFF"
+            strokeWidth="2.1"
+            strokeLinecap="round"
+          />
+          <circle cx="7.5" cy="9.5" r="1.4" fill="#FFFFFF" />
+          <circle cx="16.5" cy="9.5" r="1.4" fill="#FFFFFF" />
+        </svg>
+      );
+    case "Adobe XD":
+      return (
+        <svg className="tool-icon" viewBox="0 0 24 24" aria-hidden="true">
+          <rect x="2.5" y="2.5" width="19" height="19" rx="4.5" fill="#470137" />
+          <text
+            x="12"
+            y="15.5"
+            textAnchor="middle"
+            fill="#FF61F6"
+            fontSize="9.5"
+            fontWeight="700"
+            fontFamily="Arial, sans-serif"
+          >
+            Xd
+          </text>
+        </svg>
+      );
+    case "Adobe Photoshop":
+      return (
+        <svg className="tool-icon" viewBox="0 0 24 24" aria-hidden="true">
+          <rect x="2.5" y="2.5" width="19" height="19" rx="4.5" fill="#001E36" />
+          <text
+            x="12"
+            y="15.5"
+            textAnchor="middle"
+            fill="#31A8FF"
+            fontSize="9.5"
+            fontWeight="700"
+            fontFamily="Arial, sans-serif"
+          >
+            Ps
+          </text>
+        </svg>
+      );
+    case "Adobe Illustrator":
+      return (
+        <svg className="tool-icon" viewBox="0 0 24 24" aria-hidden="true">
+          <rect x="2.5" y="2.5" width="19" height="19" rx="4.5" fill="#330000" />
+          <text
+            x="12"
+            y="15.5"
+            textAnchor="middle"
+            fill="#FF9A00"
+            fontSize="9.5"
+            fontWeight="700"
+            fontFamily="Arial, sans-serif"
+          >
+            Ai
+          </text>
+        </svg>
+      );
+    case "React & Tailwind CSS":
+      return (
+        <svg className="tool-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <circle cx="12" cy="12" r="2" fill="#38BDF8" />
+          <ellipse cx="12" cy="12" rx="9" ry="3.6" stroke="#38BDF8" strokeWidth="1.4" />
+          <ellipse
+            cx="12"
+            cy="12"
+            rx="9"
+            ry="3.6"
+            transform="rotate(60 12 12)"
+            stroke="#38BDF8"
+            strokeWidth="1.4"
+          />
+          <ellipse
+            cx="12"
+            cy="12"
+            rx="9"
+            ry="3.6"
+            transform="rotate(120 12 12)"
+            stroke="#38BDF8"
+            strokeWidth="1.4"
+          />
+        </svg>
+      );
+    default:
+      return <span className="tool-bullet" />;
+  }
+}
+
 export function AboutPage({
   onNavigate,
 }: {
@@ -428,7 +558,7 @@ export function AboutPage({
             <div className="toolkit-tools-list">
               {skillsAndTools.tools.map((tool) => (
                 <div className="toolkit-tool-item" key={tool}>
-                  <span className="tool-bullet" />
+                  <ToolIcon name={tool} />
                   <span className="tool-title">{tool}</span>
                 </div>
               ))}
