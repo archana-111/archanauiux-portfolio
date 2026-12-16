@@ -4165,6 +4165,7 @@
   width: 100%;
   height: 100%;
   color: var(--line);
+  opacity: 0.45;
   pointer-events: none;
   z-index: 2;
 }
@@ -4172,8 +4173,8 @@
 .dp-card {
   position: relative;
   z-index: 1;
-  min-height: 280px;
-  padding: 28px;
+  min-height: 340px;
+  padding: 32px;
   border-radius: 14px;
   background: var(--fill);
   border: 1px solid var(--line);
@@ -4200,7 +4201,7 @@
 
 .dp-card-title {
   font-family: "Oracle", sans-serif;
-  font-size: 18px;
+  font-size: 20px;
   font-weight: 500;
   letter-spacing: -0.015em;
   color: var(--ink);
@@ -4208,7 +4209,7 @@
 }
 
 .dp-card-desc {
-  font-size: 13px;
+  font-size: 15px;
   line-height: 1.55;
   color: var(--muted);
   margin: 0;
@@ -4489,6 +4490,7 @@
   width: 100%;
   height: 100%;
   color: var(--line);
+  opacity: 0.45;
   pointer-events: none;
   z-index: 2;
 }
@@ -4496,8 +4498,8 @@
 .dp-card {
   position: relative;
   z-index: 1;
-  min-height: 280px;
-  padding: 28px;
+  min-height: 340px;
+  padding: 32px;
   border-radius: 14px;
   background: var(--fill);
   border: 1px solid var(--line);
@@ -4524,7 +4526,7 @@
 
 .dp-card-title {
   font-family: "Oracle", sans-serif;
-  font-size: 18px;
+  font-size: 20px;
   font-weight: 500;
   letter-spacing: -0.015em;
   color: var(--ink);
@@ -4532,7 +4534,7 @@
 }
 
 .dp-card-desc {
-  font-size: 13px;
+  font-size: 15px;
   line-height: 1.55;
   color: var(--muted);
   margin: 0;
@@ -5888,6 +5890,7 @@
   width: 100%;
   height: 100%;
   color: var(--line);
+  opacity: 0.45;
   pointer-events: none;
   z-index: 2;
 }
@@ -5895,8 +5898,8 @@
 .dp-card {
   position: relative;
   z-index: 1;
-  min-height: 280px;
-  padding: 28px;
+  min-height: 340px;
+  padding: 32px;
   border-radius: 14px;
   background: var(--fill);
   border: 1px solid var(--line);
@@ -5923,7 +5926,7 @@
 
 .dp-card-title {
   font-family: "Oracle", sans-serif;
-  font-size: 18px;
+  font-size: 20px;
   font-weight: 500;
   letter-spacing: -0.015em;
   color: var(--ink);
@@ -5931,7 +5934,7 @@
 }
 
 .dp-card-desc {
-  font-size: 13px;
+  font-size: 15px;
   line-height: 1.55;
   color: var(--muted);
   margin: 0;
