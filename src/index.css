@@ -4173,7 +4173,7 @@
 .dp-card {
   position: relative;
   z-index: 1;
-  min-height: 340px;
+  min-height: 420px;
   padding: 32px;
   border-radius: 14px;
   background: var(--fill);
@@ -4498,7 +4498,7 @@
 .dp-card {
   position: relative;
   z-index: 1;
-  min-height: 340px;
+  min-height: 420px;
   padding: 32px;
   border-radius: 14px;
   background: var(--fill);
@@ -5898,7 +5898,7 @@
 .dp-card {
   position: relative;
   z-index: 1;
-  min-height: 340px;
+  min-height: 420px;
   padding: 32px;
   border-radius: 14px;
   background: var(--fill);
