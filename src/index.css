@@ -4174,12 +4174,15 @@
   text-transform: uppercase;
 }
 
-.jj-line-input {
+.jj-contact-page .jj-line-form .jj-line-input {
   width: 100%;
-  border: 0;
+  border: none;
   border-bottom: 1px solid var(--line);
   border-radius: 0;
   background: transparent;
+  box-shadow: none;
+  -webkit-appearance: none;
+  appearance: none;
   color: var(--ink);
   padding: 8px 0 12px;
   font-family: "Oracle", sans-serif;
@@ -4188,13 +4191,15 @@
   transition: border-color 0.2s ease;
 }
 
-.jj-line-input::placeholder {
+.jj-contact-page .jj-line-form .jj-line-input::placeholder {
   color: var(--muted);
   opacity: 0.7;
 }
 
-.jj-line-input:focus {
-  border-bottom-color: var(--ink);
+.jj-contact-page .jj-line-form .jj-line-input:focus {
+  border: none;
+  border-bottom: 1px solid var(--ink);
+  box-shadow: none;
 }
 
 .jj-line-textarea {
