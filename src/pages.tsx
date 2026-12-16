@@ -521,12 +521,14 @@ export function AboutPage({
           </div>
         </div>
 
-        <div className="clone-value-grid">
-          {whatIDoItems.map((item) => (
-            <div className="clone-value-card" key={item.num}>
-              <div className="value-card-num">{item.num}</div>
-              <h3 className="value-card-title">{item.title}</h3>
-              <p className="value-card-desc">{item.description}</p>
+        <div className="whatido-list" role="list">
+          {whatIDoItems.map((item, idx) => (
+            <div className="whatido-row" key={item.num} role="listitem">
+              <div className="whatido-content">
+                <h3 className="whatido-title">{item.title}</h3>
+                <p className="whatido-desc">{item.description}</p>
+              </div>
+              <span className="whatido-num">({String(idx + 1).padStart(2, "0")})</span>
             </div>
           ))}
         </div>

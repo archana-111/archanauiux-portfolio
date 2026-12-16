@@ -4099,6 +4099,51 @@
   }
 }
 
+.whatido-list {
+  display: flex;
+  flex-direction: column;
+  border-top: 1px solid var(--line);
+}
+
+.whatido-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 32px;
+  padding: clamp(24px, 3.4vw, 38px) 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.whatido-content {
+  max-width: 48ch;
+}
+
+.whatido-title {
+  font-family: "Oracle", sans-serif;
+  font-size: clamp(1.6rem, 2.8vw, 2.5rem);
+  font-weight: 400;
+  line-height: 1.1;
+  letter-spacing: -0.025em;
+  color: var(--ink);
+  margin: 0 0 12px;
+}
+
+.whatido-desc {
+  font-size: 13.5px;
+  line-height: 1.6;
+  color: var(--muted);
+  margin: 0;
+}
+
+.whatido-num {
+  font:
+    400 10px/1 "PP Neue Montreal Mono",
+    monospace;
+  letter-spacing: 0.06em;
+  color: var(--muted);
+  flex-shrink: 0;
+}
+
 .jj-contact-page {
   display: flex;
   flex-direction: column;
@@ -4247,7 +4292,52 @@
 }
 
 @media (max-width: 860px) {
-  .jj-contact-page {
+  .whatido-list {
+  display: flex;
+  flex-direction: column;
+  border-top: 1px solid var(--line);
+}
+
+.whatido-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 32px;
+  padding: clamp(24px, 3.4vw, 38px) 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.whatido-content {
+  max-width: 48ch;
+}
+
+.whatido-title {
+  font-family: "Oracle", sans-serif;
+  font-size: clamp(1.6rem, 2.8vw, 2.5rem);
+  font-weight: 400;
+  line-height: 1.1;
+  letter-spacing: -0.025em;
+  color: var(--ink);
+  margin: 0 0 12px;
+}
+
+.whatido-desc {
+  font-size: 13.5px;
+  line-height: 1.6;
+  color: var(--muted);
+  margin: 0;
+}
+
+.whatido-num {
+  font:
+    400 10px/1 "PP Neue Montreal Mono",
+    monospace;
+  letter-spacing: 0.06em;
+  color: var(--muted);
+  flex-shrink: 0;
+}
+
+.jj-contact-page {
     justify-content: flex-start;
   }
   .jj-contact-split,
@@ -5462,6 +5552,51 @@
 }
 
 /* Minimal Swiss Contact Page (jj-contact-page) */
+.whatido-list {
+  display: flex;
+  flex-direction: column;
+  border-top: 1px solid var(--line);
+}
+
+.whatido-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 32px;
+  padding: clamp(24px, 3.4vw, 38px) 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.whatido-content {
+  max-width: 48ch;
+}
+
+.whatido-title {
+  font-family: "Oracle", sans-serif;
+  font-size: clamp(1.6rem, 2.8vw, 2.5rem);
+  font-weight: 400;
+  line-height: 1.1;
+  letter-spacing: -0.025em;
+  color: var(--ink);
+  margin: 0 0 12px;
+}
+
+.whatido-desc {
+  font-size: 13.5px;
+  line-height: 1.6;
+  color: var(--muted);
+  margin: 0;
+}
+
+.whatido-num {
+  font:
+    400 10px/1 "PP Neue Montreal Mono",
+    monospace;
+  letter-spacing: 0.06em;
+  color: var(--muted);
+  flex-shrink: 0;
+}
+
 .jj-contact-page {
   position: relative;
   display: flex;
